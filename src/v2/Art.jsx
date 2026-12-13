@@ -120,7 +120,7 @@ export function Bust() {
         <path d="M206 64 C196 26 130 6 70 -26" /><path d="M356 118 C424 98 474 64 570 70" />
       </g>
 
-      <g filter="url(#rough)">
+      <g>
         {/* ---- jacket */}
         <path d={J} className="pf" strokeWidth="1.3" />
         <Sh d={J} t="hF" m="mR" o=".65" />
@@ -170,7 +170,7 @@ export function Bust() {
         {/* buttons */}
         {[[236, 506], [250, 540]].map(([x, y]) => <g key={y}><circle cx={x} cy={y} r="6" className="pf" /><circle cx={x - 1.6} cy={y - 1.6} r=".9" className="kf" /><circle cx={x + 1.6} cy={y - 1.6} r=".9" className="kf" /><circle cx={x - 1.6} cy={y + 1.6} r=".9" className="kf" /><circle cx={x + 1.6} cy={y + 1.6} r=".9" className="kf" /></g>)}
 
-        {/* ---- head */}
+        <g className="px head" style={{ '--d': 9 }}>
         <path d={HEAD} className="pf" strokeWidth="1.6" />
         <Sh d={HEAD} t="hF" m="mR" o=".75" />
         <Sh d={HEAD} t="hD" m="mC" o=".45" />
@@ -196,7 +196,7 @@ export function Bust() {
         {ticks(318, 168, 28, 32, 40)}
         <circle cx="318" cy="168" r="24" className="kf" />
         <circle cx="318" cy="168" r="18" fill="none" stroke="#e8e3d6" strokeWidth=".7" /><circle cx="318" cy="168" r="12" fill="none" stroke="#e8e3d6" strokeWidth=".6" strokeDasharray="1.5 2.5" />
-        <circle cx="318" cy="168" r="8" className="gf" strokeWidth=".7" /><circle cx="318" cy="168" r="3.4" className="kf" />
+        <g className="px" style={{ '--d': 4 }}><circle cx="318" cy="168" r="8" className="gf" strokeWidth=".7" /><circle cx="318" cy="168" r="3.4" className="kf" /></g>
         <path d="M302 156 Q310 148 322 150" fill="none" stroke="#f4f0e5" strokeWidth="2.2" strokeLinecap="round" />
         <g className="kf"><rect x="352" y="146" width="130" height="2.4" /><rect x="352" y="153" width="84" height="1.8" /><rect x="352" y="160" width="160" height="3" /><rect x="352" y="168" width="64" height="1.8" /><rect x="352" y="175" width="112" height="2.4" /><rect x="352" y="183" width="40" height="1.6" /></g>
         {/* jaw vents */}
@@ -207,7 +207,9 @@ export function Bust() {
         {/* callout leader lines */}
         <g className="k hair"><path d="M158 120 L116 86 H40" /><path d="M370 222 L420 262 H500" /></g>
         <circle cx="158" cy="120" r="2.4" className="gf" strokeWidth=".6" /><circle cx="370" cy="222" r="2.4" className="gf" strokeWidth=".6" />
+        </g>
       </g>
+      <g className="px head" style={{ '--d': 9 }}>
       <text x="40" y="80" className="mono">NEURAL CORE</text><text x="40" y="94" className="mono sm">4 · 7 · 8 · 7 · 4</text>
       <text x="500" y="256" textAnchor="end" className="mono">VISION + TOOLS</text><text x="500" y="270" textAnchor="end" className="mono sm">REAL-TIME</text>
 
@@ -218,6 +220,7 @@ export function Bust() {
           {[...L0, ...L1, ...L2].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2.8" className={i % 4 === 0 ? 'gf' : 'pf'} strokeWidth=".6" />)}
         </g>
       </g>
+      </g>
     </svg>
   )
 }
@@ -225,7 +228,7 @@ export function Bust() {
 /* ---------------------------------------------------------------- small engraved scraps (hero collage) */
 export const Screen = ({ kind = 'bars', title = 'DATA' }) => (
   <svg viewBox="0 0 130 96" aria-hidden="true">
-    <g filter="url(#rough)">
+    <g>
       <rect x="1.5" y="1.5" width="127" height="93" rx="3" className="pf" />
       <rect x="1.5" y="1.5" width="127" height="15" rx="3" className="kf" />
       <circle cx="10" cy="9" r="2" fill="#e8e3d6" /><circle cx="17" cy="9" r="2" fill="#e8e3d6" /><circle cx="24" cy="9" r="2" className="gf" strokeWidth=".4" />
@@ -248,7 +251,7 @@ export const Screen = ({ kind = 'bars', title = 'DATA' }) => (
 )
 export const Dial = () => (
   <svg viewBox="0 0 80 80" aria-hidden="true">
-    <g filter="url(#rough)">
+    <g>
       <circle cx="40" cy="40" r="37" className="pf" /><circle cx="40" cy="40" r="32" className="k hair" />
       {ticks(40, 40, 32, 36, 60)}
       {ticks(40, 40, 26, 32, 12, 'k')}
@@ -260,7 +263,7 @@ export const Dial = () => (
 )
 export const Chip = () => (
   <svg viewBox="0 0 90 90" aria-hidden="true">
-    <g filter="url(#rough)">
+    <g>
       {Array.from({ length: 7 }, (_, i) => <g key={i} className="k hair"><line x1={14 + i * 10} y1="2" x2={14 + i * 10} y2="18" /><line x1={14 + i * 10} y1="72" x2={14 + i * 10} y2="88" /><line x1="2" y1={14 + i * 10} x2="18" y2={14 + i * 10} /><line x1="72" y1={14 + i * 10} x2="88" y2={14 + i * 10} /></g>)}
       <rect x="16" y="16" width="58" height="58" rx="3" className="kf" />
       <rect x="22" y="22" width="46" height="46" fill="url(#hL)" stroke="#e8e3d6" strokeWidth=".6" />
@@ -271,7 +274,7 @@ export const Chip = () => (
 )
 export const Plug = () => (
   <svg viewBox="0 0 110 70" aria-hidden="true">
-    <g filter="url(#rough)">
+    <g>
       <rect x="1.5" y="1.5" width="107" height="67" rx="4" className="pf" />
       <Sh d="M1.5 1.5 H108.5 V68.5 H1.5 Z" t="dotsP" m="mO" o=".35" />
       <Circuit seed={3} w={96} h={56} n={11} />
@@ -347,19 +350,27 @@ const WIN = [
   { x: 270, y: 196, w: 180, h: 140, r: -3, kind: 'chat' },
   { x: 116, y: 76, w: 236, h: 188, r: 0, kind: 'hero' },
 ]
+/* scroll-story helper: the element gets --a/--b (the slice of the scene's progress it plays in) */
+const st = (a, b, extra = {}) => ({ '--a': a, '--b': b, ...extra })
+
 export function Windows() {
+  const FLY = [[-170, 10, -12], [20, -150, 9], [-110, 130, -9], [170, 70, 11], [0, 170, 0]]
+  const DEP = [6, 11, -5, -9, 18]
   return (
     <svg viewBox="0 0 470 360" role="img" aria-label="Illustration: a stack of website windows">
-      <g className="k th flow"><path d="M210 110 C240 90 250 90 250 70" /><path d="M240 250 C250 230 260 220 270 230" /><path d="M130 180 C110 170 110 160 120 150" /></g>
-      <g filter="url(#rough)">
+      <g className="k th flow sd sd-fade" style={st(.55, .7)}><path d="M210 110 C240 90 250 90 250 70" /><path d="M240 250 C250 230 260 220 270 230" /><path d="M130 180 C110 170 110 160 120 150" /></g>
+      <g>
         {WIN.map((w, i) => (
-          <g key={i} transform={`translate(${w.x} ${w.y}) rotate(${w.r} ${w.w / 2} ${w.h / 2})`}>
-            <path d={`M5 5 H${w.w + 5} V${w.h + 5} H5 Z`} fill="url(#hD)" opacity=".8" />
-            <rect width={w.w} height={w.h} rx="5" className="pf" strokeWidth="1.5" />
-            <rect width={w.w} height="19" rx="5" className="kf" />
-            <circle cx="11" cy="9.5" r="2.6" fill="#e8e3d6" /><circle cx="21" cy="9.5" r="2.6" fill="#e8e3d6" /><circle cx="31" cy="9.5" r="2.6" className={w.kind === 'hero' ? 'gf' : ''} fill={w.kind === 'hero' ? undefined : '#e8e3d6'} strokeWidth=".4" />
-            <rect x="46" y="4.5" width={w.w - 62} height="10" rx="5" fill="#2c2a22" /><path d={`M54 9.5 H${Math.min(110, w.w - 70)}`} stroke="#e8e3d6" strokeWidth=".7" />
-            <WinBody kind={w.kind} w={w.w} h={w.h} hero={w.kind === 'hero'} />
+          <g key={i} transform={`translate(${w.x} ${w.y}) rotate(${w.r} ${w.w / 2} ${w.h / 2})`} className="sd sd-fly" style={st(.03 + i * .11, .26 + i * .11, { '--dx': FLY[i][0] + 'px', '--dy': FLY[i][1] + 'px', '--dr': FLY[i][2] + 'deg' })}>
+            <g className="px" style={{ '--d': DEP[i] }}>
+              <path d={`M5 5 H${w.w + 5} V${w.h + 5} H5 Z`} fill="url(#hD)" opacity=".8" />
+              <rect width={w.w} height={w.h} rx="5" className="pf" strokeWidth="1.5" />
+              <rect width={w.w} height="19" rx="5" className="kf" />
+              <circle cx="11" cy="9.5" r="2.6" fill="#e8e3d6" /><circle cx="21" cy="9.5" r="2.6" fill="#e8e3d6" /><circle cx="31" cy="9.5" r="2.6" className={w.kind === 'hero' ? 'gf' : ''} fill={w.kind === 'hero' ? undefined : '#e8e3d6'} strokeWidth=".4" />
+              <rect x="46" y="4.5" width={w.w - 62} height="10" rx="5" fill="#2c2a22" /><path d={`M54 9.5 H${Math.min(110, w.w - 70)}`} stroke="#e8e3d6" strokeWidth=".7" />
+              <WinBody kind={w.kind} w={w.w} h={w.h} hero={w.kind === 'hero'} />
+              <g className="sd sd-pop" style={st(.3 + i * .11, .42 + i * .11)}><rect x={w.w - 38} y="-9" width="40" height="14" rx="7" className="gf" strokeWidth=".8" /><text x={w.w - 18} y="1" textAnchor="middle" className="mono" style={{ fontSize: 7 }}>LIVE</text></g>
+            </g>
           </g>
         ))}
       </g>
@@ -370,28 +381,32 @@ export function Windows() {
 
 export function Commits() {
   const main = 'M20 190 H520', f1 = 'M110 190 C130 190 130 90 150 90 H330 C350 90 350 190 370 190', f2 = 'M190 190 C210 190 210 290 230 290 H410 C430 290 430 190 450 190'
-  const tube = (d) => <g fill="none" strokeLinecap="round"><path d={d} stroke={INK} strokeWidth="9" /><path d={d} stroke="#f4f0e5" strokeWidth="6" /></g>
-  const nodes = [...Array.from({ length: 11 }, (_, i) => [40 + i * 40, 190]), ...[0, 1, 2, 3, 4].map((i) => [158 + i * 42, 90]), ...[0, 1, 2, 3, 4].map((i) => [238 + i * 42, 290])]
+  const tube = (d, a, b) => (
+    <g fill="none" strokeLinecap="round" className="sd sd-draw2" style={st(a, b)}>
+      <path d={d} stroke={INK} strokeWidth="9" pathLength="1" /><path d={d} stroke="#f4f0e5" strokeWidth="6" pathLength="1" />
+    </g>
+  )
+  const nodes = [...Array.from({ length: 11 }, (_, i) => [40 + i * 40, 190, .02 + i * .03]), ...[0, 1, 2, 3, 4].map((i) => [158 + i * 42, 90, .3 + i * .045]), ...[0, 1, 2, 3, 4].map((i) => [238 + i * 42, 290, .5 + i * .045])]
   return (
     <svg viewBox="0 0 540 380" role="img" aria-label="Illustration: a git graph with branches that split and merge">
-      <g filter="url(#rough)">{tube(main)}{tube(f1)}{tube(f2)}</g>
-      <g fill="none" strokeLinecap="round"><path d={main} className="gs flow" strokeWidth="2" /><path d={f1} className="gs flow" strokeWidth="2" /><path d={f2} className="gs flow" strokeWidth="2" /></g>
-      <g filter="url(#rough)">
-        {nodes.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="8.5" className="pf" strokeWidth="1.4" /><circle cx={x} cy={y} r="3" className={i % 4 === 0 ? 'gf' : 'kf'} strokeWidth=".6" /></g>)}
-        <g transform="translate(480 190)">
-          <circle r="22" className="gf" strokeWidth="1.2" /><circle r="26" className="k hair" />{ticks(0, 0, 26, 31, 36)}<circle r="13" fill="none" stroke={INK} strokeWidth=".7" strokeDasharray="1.5 2.5" /><circle r="5" className="kf" />
-        </g>
-        {/* terminal */}
-        <g transform="translate(30 316)">
+      <g>{tube(main, .0, .4)}{tube(f1, .28, .6)}{tube(f2, .48, .8)}</g>
+      <g fill="none" strokeLinecap="round" className="sd sd-fade" style={st(.55, .8)}><path d={main} className="gs flow" strokeWidth="2" /><path d={f1} className="gs flow" strokeWidth="2" /><path d={f2} className="gs flow" strokeWidth="2" /></g>
+      <g>
+        {nodes.map(([x, y, a], i) => <g key={i} className="sd sd-pop" style={st(a, a + .1)}><circle cx={x} cy={y} r="8.5" className="pf" strokeWidth="1.4" /><circle cx={x} cy={y} r="3" className={i % 4 === 0 ? 'gf' : 'kf'} strokeWidth=".6" /></g>)}
+        <g transform="translate(480 190)"><g className="sd sd-pop" style={st(.78, .95)}>
+          <g className="px" style={{ '--d': 8 }}><circle r="22" className="gf" strokeWidth="1.2" /><circle r="26" className="k hair" />{ticks(0, 0, 26, 31, 36)}<circle r="13" fill="none" stroke={INK} strokeWidth=".7" strokeDasharray="1.5 2.5" /><circle r="5" className="kf" /></g>
+        </g></g>
+        <g transform="translate(30 316)"><g className="sd sd-fly" style={st(.55, .85, { '--dy': '70px' })}><g className="px" style={{ '--d': 12 }}>
           <rect width="214" height="54" rx="4" className="kf" />
-          {['a3f9c21  add lead webhook', '7be40d8  fix: retry on 429', '19c7aa5  ship dashboard'].map((t, i) => <text key={i} x="10" y={16 + i * 13} className="mono tiny lt">{t}</text>)}
+          {['a3f9c21  add lead webhook', '7be40d8  fix: retry on 429', '19c7aa5  ship dashboard'].map((t, i) => <text key={i} x="10" y={16 + i * 13} className="mono tiny lt sd sd-fade" style={st(.6 + i * .08, .7 + i * .08)}>{t}</text>)}
           <circle cx="200" cy="10" r="2.5" className="gf" strokeWidth=".4" />
-        </g>
-        <g className="k hair"><path d="M274 62 V74 M320 316 V306" /></g>
+        </g></g></g>
       </g>
-      <text x="480" y="236" textAnchor="middle" className="mono">HEAD</text>
-      <text x="244" y="58" textAnchor="middle" className="mono">FEATURE BRANCH</text>
-      <text x="324" y="332" textAnchor="middle" className="mono">FIX BRANCH</text>
+      <g className="sd sd-fade" style={st(.5, .7)}>
+        <text x="480" y="236" textAnchor="middle" className="mono">HEAD</text>
+        <text x="244" y="58" textAnchor="middle" className="mono">FEATURE BRANCH</text>
+        <text x="324" y="332" textAnchor="middle" className="mono">FIX BRANCH</text>
+      </g>
     </svg>
   )
 }
@@ -401,14 +416,14 @@ export function Growth() {
   const bx = (i) => 54 + i * 52
   return (
     <svg viewBox="0 0 540 390" role="img" aria-label="Illustration: bars that climb, under a magnifying glass">
-      <g filter="url(#rough)">
+      <g>
         <g className="k hair" opacity=".4">{Array.from({ length: 10 }, (_, i) => <path key={i} d={`M40 ${36 + i * 32} H500`} />)}</g>
         <path className="k" strokeWidth="1.8" d="M40 24 V330 H508" />
         {Array.from({ length: 10 }, (_, i) => <path key={i} className="k hair" d={`M36 ${36 + i * 32} h4`} />)}
         {H.map((h, i) => {
           const x = bx(i), y = 324 - h, g = i === 7
           return (
-            <g key={i}>
+            <g key={i} className="sd sd-grow" style={st(.04 + i * .075, .26 + i * .075)}>
               <path d={`M${x} 324 V${y} H${x + 34} V324 Z`} className="pf" strokeWidth="1.2" /><Sh d={`M${x} 324 V${y} H${x + 34} V324 Z`} t={g ? 'dotsG' : 'hF'} m="mR" /><Sh d={`M${x} 324 V${y} H${x + 34} V324 Z`} t="hF2" m="mB" o=".35" />
               <path d={`M${x + 34} 324 V${y} L${x + 44} ${y - 7} V317 Z`} className="kf" strokeWidth=".6" />
               <path d={`M${x} ${y} L${x + 10} ${y - 7} H${x + 44} L${x + 34} ${y} Z`} className={g ? 'gf' : 'pf'} strokeWidth="1" />
@@ -416,21 +431,22 @@ export function Growth() {
           )
         })}
       </g>
-      <path className="gs flow" fill="none" strokeWidth="2" d={'M' + H.map((h, i) => `${bx(i) + 22} ${312 - h}`).join(' L')} />
-      {H.map((h, i) => <circle key={i} cx={bx(i) + 22} cy={312 - h} r="3.2" className={i === 7 ? 'kf' : 'pf'} strokeWidth=".8" />)}
-      <g filter="url(#rough)">
-        {/* magnifier: turned handle, ferrule, double rim, glass with glare */}
-        <path d="M452 152 L506 216" stroke={INK} strokeWidth="19" strokeLinecap="round" />
-        <path d="M452 152 L506 216" stroke="#f4f0e5" strokeWidth="16" strokeLinecap="round" />
-        <path d="M452 152 L506 216" stroke="url(#hV)" strokeWidth="16" strokeLinecap="round" opacity=".7" />
-        <path d="M470 168 l-10 12" className="k" strokeWidth="2" /><path d="M492 196 l-10 12" className="k" strokeWidth="2" />
-        <circle cx="404" cy="104" r="70" className="kf" /><circle cx="404" cy="104" r="64" className="pf" strokeWidth="1" /><circle cx="404" cy="104" r="64" fill="#f9f6ec" fillOpacity=".78" stroke="none" />
-        <circle cx="404" cy="104" r="58" fill="none" stroke="#c79a4a" strokeWidth="2.4" />
-        <g clipPath="none" className="k hair" opacity=".5"><path d="M358 78 L384 52 M350 96 L400 46 M350 112 L416 46" /></g>
-        <path d="M356 88 Q364 62 388 52" fill="none" stroke={INK} strokeWidth="1" opacity=".6" />
+      <path className="gs flow sd sd-fade" style={st(.35, .75)} fill="none" strokeWidth="2" d={'M' + H.map((h, i) => `${bx(i) + 22} ${312 - h}`).join(' L')} />
+      {H.map((h, i) => <circle key={i} cx={bx(i) + 22} cy={312 - h} r="3.2" className={'sd sd-pop ' + (i === 7 ? 'kf' : 'pf')} style={st(.2 + i * .075, .32 + i * .075)} strokeWidth=".8" />)}
+      <g className="sd sd-fly" style={st(.5, .92, { '--dx': '190px', '--dy': '-70px', '--dr': '24deg' })}>
+        <g className="px" style={{ '--d': 15 }}>
+          <path d="M452 152 L506 216" stroke={INK} strokeWidth="19" strokeLinecap="round" />
+          <path d="M452 152 L506 216" stroke="#f4f0e5" strokeWidth="16" strokeLinecap="round" />
+          <path d="M452 152 L506 216" stroke="url(#hV)" strokeWidth="16" strokeLinecap="round" opacity=".7" />
+          <path d="M470 168 l-10 12" className="k" strokeWidth="2" /><path d="M492 196 l-10 12" className="k" strokeWidth="2" />
+          <circle cx="404" cy="104" r="70" className="kf" /><circle cx="404" cy="104" r="64" className="pf" strokeWidth="1" /><circle cx="404" cy="104" r="64" fill="#f9f6ec" fillOpacity=".78" stroke="none" />
+          <circle cx="404" cy="104" r="58" fill="none" stroke="#c79a4a" strokeWidth="2.4" />
+          <g className="k hair" opacity=".5"><path d="M358 78 L384 52 M350 96 L400 46 M350 112 L416 46" /></g>
+          <path d="M356 88 Q364 62 388 52" fill="none" stroke={INK} strokeWidth="1" opacity=".6" />
+          <text x="404" y="102" textAnchor="middle" className="big" data-count="1767" data-pre="+" data-suf="%">+1,767%</text>
+          <text x="404" y="122" textAnchor="middle" className="mono">IMPRESSIONS · 28 DAYS</text>
+        </g>
       </g>
-      <text x="404" y="102" textAnchor="middle" className="big">+1,767%</text>
-      <text x="404" y="122" textAnchor="middle" className="mono">IMPRESSIONS · 28 DAYS</text>
     </svg>
   )
 }
@@ -448,45 +464,66 @@ const MiniHead = ({ s = 1 }) => (
   </g>
 )
 export function Tools() {
-  const spots = [[8, 12, 'DATABASE'], [366, 12, 'WEB'], [8, 312, 'CODE'], [366, 312, 'AUTOMATION']]
+  const spots = [[8, 12, 'DATABASE', 3, -7], [366, 12, 'WEB', 7, 6], [8, 312, 'CODE', -5, -9], [366, 312, 'AUTOMATION', -8, 8]]
+  const lit = [.3, .4, .5, .6]
   return (
-    <svg viewBox="0 0 520 420" role="img" aria-label="Illustration: an agent connected to a database, the web, code and automation">
+    <svg viewBox="0 0 520 420" role="img" aria-label="A lead comes in, the agent works it with its tools, and a qualified result comes out">
       <g className="k th flow">
-        <path d="M222 168 C170 130 150 110 112 96" /><path d="M298 168 C350 130 370 110 408 96" />
-        <path d="M222 252 C170 290 150 310 112 324" /><path d="M298 252 C350 290 370 310 408 324" />
+        {['M222 168 C170 130 150 110 112 96', 'M298 168 C350 130 370 110 408 96', 'M222 252 C170 290 150 310 112 324', 'M298 252 C350 290 370 310 408 324'].map((d, i) => <path key={i} d={d} className="sd sd-fade" style={st(lit[i] - .08, lit[i] + .04)} />)}
       </g>
-      <g filter="url(#rough)">
-        <circle cx="260" cy="210" r="80" className="pf" strokeWidth="1.5" /><Sh d="M180 210 a80 80 0 1 0 160 0 a80 80 0 1 0 -160 0" t="hF" m="mC" o=".6" />
-        <circle cx="260" cy="210" r="70" className="k hair" strokeDasharray="2 4" />{ticks(260, 210, 80, 86, 48)}
-        <g transform="translate(260 212)"><MiniHead s={1.35} /></g>
-        {spots.map(([x, y, l], i) => (
+      <g>
+        <g className="px" style={{ '--d': -5 }}>
+          <circle cx="260" cy="210" r="80" className="pf" strokeWidth="1.5" /><Sh d="M180 210 a80 80 0 1 0 160 0 a80 80 0 1 0 -160 0" t="hF" m="mC" o=".6" />
+          <circle cx="260" cy="210" r="70" className="k hair" strokeDasharray="2 4" />{ticks(260, 210, 80, 86, 48)}
+        </g>
+        <g className="px" style={{ '--d': 9 }}><g transform="translate(260 212)"><g className="sd sd-nod" style={st(.18, .34)}><MiniHead s={1.35} /></g></g></g>
+        {spots.map(([x, y, l, dx, dy], i) => (
           <g key={l} transform={`translate(${x} ${y})`}>
-            <path d="M4 4 H150 V100 H4 Z" fill="url(#hD)" opacity=".6" />
-            <rect width="146" height="96" rx="6" className="pf" strokeWidth="1.5" />
-            <g className="k hair" opacity=".5">{[0, 1, 2, 3].map((r) => <path key={r} d={`M8 ${8 + r * 4} H20`} />)}</g>
-            <g transform="translate(73 40)">
-              {i === 0 && <g>
-                {[22, 6, -10].map((y, k) => <g key={k}><path d={`M-28 ${y} V${y + 12} Q0 ${y + 24} 28 ${y + 12} V${y}`} className="pf" strokeWidth="1" /><Sh d={`M-28 ${y} V${y + 12} Q0 ${y + 24} 28 ${y + 12} V${y} Z`} t="hF" m="mR" /><ellipse cx="0" cy={y} rx="28" ry="9" className="pf" strokeWidth="1" /></g>)}
-                <circle cx="16" cy="12" r="2" className="gf" strokeWidth=".4" /><circle cx="16" cy="28" r="2" className="gf" strokeWidth=".4" />
-              </g>}
-              {i === 1 && <g>
-                <circle r="28" className="pf" strokeWidth="1.2" /><Sh d="M-28 0 a28 28 0 1 0 56 0 a28 28 0 1 0 -56 0" t="hF" m="mR" />
-                <ellipse rx="12" ry="28" className="k hair" /><ellipse rx="22" ry="28" className="k hair" /><path className="k hair" d="M-28 0 H28 M-24 -14 H24 M-24 14 H24" />
-                <path d="M-14 -10 q6 -8 14 -4 q4 8 -2 12 q-8 4 -12 -8 Z M8 6 q8 -4 12 4 q-4 8 -10 4 Z" className="gf" strokeWidth=".5" />
-              </g>}
-              {i === 2 && <g>
-                <rect x="-34" y="-24" width="68" height="50" rx="3" className="kf" />
-                {['const run = async () =>', '  agent.plan(task)', '  await tools.call()', '  return report'].map((t, k) => <text key={k} x="-29" y={-12 + k * 11} className="mono tiny lt">{t}</text>)}
-                <circle cx="26" cy="-18" r="2" className="gf" strokeWidth=".4" />
-              </g>}
-              {i === 3 && <g>
-                <path d={gearPath(-8, 0, 23, 29, 11)} className="pf" strokeWidth="1.2" /><Sh d={gearPath(-8, 0, 23, 29, 11)} t="hF" m="mR" /><circle cx="-8" cy="0" r="9" className="gf" strokeWidth=".8" /><circle cx="-8" cy="0" r="3" className="kf" />
-                <path d={gearPath(25, -17, 11, 15, 8)} className="pf" strokeWidth="1" /><circle cx="25" cy="-17" r="4" className="kf" />
-              </g>}
+            <g className="px" style={{ '--d': dx }}>
+              <path d="M4 4 H150 V100 H4 Z" fill="url(#hD)" opacity=".6" />
+              <rect width="146" height="96" rx="6" className="pf" strokeWidth="1.5" />
+              <g transform="translate(73 40)">
+                {i === 0 && <g>
+                  {[22, 6, -10].map((y2, k) => <g key={k}><path d={`M-28 ${y2} V${y2 + 12} Q0 ${y2 + 24} 28 ${y2 + 12} V${y2}`} className="pf" strokeWidth="1" /><Sh d={`M-28 ${y2} V${y2 + 12} Q0 ${y2 + 24} 28 ${y2 + 12} V${y2} Z`} t="hF" m="mR" /><ellipse cx="0" cy={y2} rx="28" ry="9" className="pf" strokeWidth="1" /></g>)}
+                  <circle cx="16" cy="12" r="2" className="gf" strokeWidth=".4" /><circle cx="16" cy="28" r="2" className="gf" strokeWidth=".4" />
+                </g>}
+                {i === 1 && <g>
+                  <circle r="28" className="pf" strokeWidth="1.2" /><Sh d="M-28 0 a28 28 0 1 0 56 0 a28 28 0 1 0 -56 0" t="hF" m="mR" />
+                  <ellipse rx="12" ry="28" className="k hair" /><ellipse rx="22" ry="28" className="k hair" /><path className="k hair" d="M-28 0 H28 M-24 -14 H24 M-24 14 H24" />
+                  <path d="M-14 -10 q6 -8 14 -4 q4 8 -2 12 q-8 4 -12 -8 Z M8 6 q8 -4 12 4 q-4 8 -10 4 Z" className="gf" strokeWidth=".5" />
+                </g>}
+                {i === 2 && <g>
+                  <rect x="-34" y="-24" width="68" height="50" rx="3" className="kf" />
+                  {['const run = async () =>', '  agent.plan(task)', '  await tools.call()', '  return report'].map((t, k) => <text key={k} x="-29" y={-12 + k * 11} className="mono tiny lt">{t}</text>)}
+                  <circle cx="26" cy="-18" r="2" className="gf" strokeWidth=".4" />
+                </g>}
+                {i === 3 && <g>
+                  <path d={gearPath(-8, 0, 23, 29, 11)} className="pf" strokeWidth="1.2" /><Sh d={gearPath(-8, 0, 23, 29, 11)} t="hF" m="mR" /><circle cx="-8" cy="0" r="9" className="gf" strokeWidth=".8" /><circle cx="-8" cy="0" r="3" className="kf" />
+                  <path d={gearPath(25, -17, 11, 15, 8)} className="pf" strokeWidth="1" /><circle cx="25" cy="-17" r="4" className="kf" />
+                </g>}
+              </g>
+              <text x="73" y="88" textAnchor="middle" className="mono">{l}</text>
+              {/* lights up gold when the agent calls it */}
+              <rect width="146" height="96" rx="6" fill="#c79a4a" className="sd sd-lit" style={st(lit[i], lit[i] + .1)} />
+              <g className="sd sd-pop" style={st(lit[i] + .02, lit[i] + .12)}><circle cx="132" cy="14" r="8" className="gf" strokeWidth=".8" /><path d="M128 14 l3 3 l6 -6" className="k" strokeWidth="1.6" /></g>
             </g>
-            <text x="73" y="88" textAnchor="middle" className="mono">{l}</text>
           </g>
         ))}
+        {/* the lead drops in from above, and is absorbed by the agent */}
+        <g transform="translate(180 6)"><g className="sd sd-out" style={st(.2, .34, { '--dy': '96px', '--s': .3 })}><g className="sd sd-fly" style={st(0, .16, { '--dy': '-90px' })}><g className="px" style={{ '--d': 14 }}>
+          <rect x="3" y="3" width="160" height="62" fill="url(#hD)" opacity=".7" /><rect width="160" height="62" rx="5" className="pf" strokeWidth="1.4" /><rect width="160" height="14" rx="5" className="kf" />
+          <text x="10" y="10" className="mono tiny lt">NEW LEAD · WHATSAPP</text><circle cx="148" cy="7" r="2.6" className="gf" strokeWidth=".4" />
+          <circle cx="22" cy="38" r="11" className="pf" strokeWidth="1" /><Sh d="M11 38 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" t="hF" m="mR" />
+          <text x="42" y="34" className="mono" style={{ fontSize: 9 }}>Priya M.</text><text x="42" y="46" className="mono sm">2 BHK · Bandra · 1.8 Cr</text>
+          <path className="k hair" d="M10 58 H150" />
+        </g></g></g></g>
+        {/* the finished result rises out of the agent */}
+        <g transform="translate(176 336)"><g className="sd sd-fly" style={st(.7, .92, { '--dy': '-80px' })}><g className="px" style={{ '--d': 12 }}>
+          <rect x="3" y="3" width="168" height="62" fill="url(#hD)" opacity=".7" /><rect width="168" height="62" rx="5" className="pf" strokeWidth="1.4" /><rect width="168" height="14" rx="5" className="gf" strokeWidth=".8" />
+          <text x="10" y="10" className="mono tiny">QUALIFIED · FOLLOW-UP SENT</text>
+          <circle cx="24" cy="38" r="12" className="gf" strokeWidth="1" /><path className="k sd sd-draw" style={st(.78, .92)} pathLength="1" strokeWidth="2.2" d="M17 38 l5 5 l9 -11" />
+          <text x="46" y="34" className="mono" style={{ fontSize: 9 }}>Site visit booked</text><text x="46" y="46" className="mono sm">SAT · 11:00 · CRM UPDATED</text>
+        </g></g></g>
       </g>
     </svg>
   )
@@ -497,30 +534,31 @@ export function Rocket() {
   return (
     <svg viewBox="0 0 320 440" role="img" aria-label="Illustration: a rocket lifting off">
       <defs><clipPath id="rClip"><path d={BODY} /></clipPath></defs>
+      <g className="px" style={{ '--d': -12 }}>{[[34, 60], [286, 90], [40, 220], [290, 250], [270, 360], [30, 330]].map(([x, y], i) => <path key={i} className="k sd sd-pop" style={st(.1 + i * .05, .3 + i * .05)} d={`M${x - 7} ${y} H${x + 7} M${x} ${y - 7} V${y + 7}`} />)}</g>
       <ellipse cx="160" cy="260" rx="150" ry="40" className="k th flow" fill="none" opacity=".5" />
-      <g filter="url(#rough)">
-        {[[34, 60], [286, 90], [40, 220], [290, 250], [270, 360], [30, 330]].map(([x, y], i) => <path key={i} className="k" d={`M${x - 7} ${y} H${x + 7} M${x} ${y - 7} V${y + 7}`} />)}
-        <Circuit seed={5} w={60} h={90} n={4} />
-        {/* fins */}
-        <path d="M98 196 L44 292 L98 272 Z" className="pf" strokeWidth="1.3" /><Sh d="M98 196 L44 292 L98 272 Z" t="hD" m="mL" />
-        <path d="M222 196 L276 292 L222 272 Z" className="pf" strokeWidth="1.3" /><Sh d="M222 196 L276 292 L222 272 Z" t="hD" m="mR" />
-        <path d="M160 200 L160 276 L146 292 L146 214 Z" className="pf" strokeWidth="1" />
-        {/* body */}
-        <path d={BODY} className="pf" strokeWidth="1.8" />
-        <Sh d={BODY} t="hF" m="mR" o=".85" /><Sh d={BODY} t="hF2" m="mB" o=".3" />
-        <g clipPath="url(#rClip)"><path d="M98 196 H222 V210 H98 Z" className="gf" strokeWidth=".8" /><path d="M98 226 H222 V232 H98 Z" className="kf" /></g>
-        <path className="k hair" d="M98 196 H222 M98 210 H222 M98 226 H222 M98 232 H222" />
-        {Array.from({ length: 14 }, (_, i) => <circle key={i} cx={104 + i * 8.6} cy="203" r="1.3" className="kf" strokeWidth=".3" />)}
-        {/* porthole */}
-        <circle cx="160" cy="130" r="32" className="pf" strokeWidth="1.5" /><Bolts cx={160} cy={130} r={29} n={12} />
-        <circle cx="160" cy="130" r="22" className="kf" /><circle cx="160" cy="130" r="16" fill="url(#hL)" opacity=".5" /><circle cx="160" cy="130" r="9" className="gf" strokeWidth=".8" />
-        <path d="M150 122 Q154 116 162 116" fill="none" stroke="#f4f0e5" strokeWidth="2" strokeLinecap="round" />
-        <path className="k hair" d="M130 164 Q160 174 190 164" />
-        <rect x="114" y="256" width="92" height="14" rx="2" className="kf" />
+      <g className="sd sd-lift">
+        <g className="px" style={{ '--d': 8 }}>
+          <Circuit seed={5} w={60} h={90} n={4} />
+          <path d="M98 196 L44 292 L98 272 Z" className="pf" strokeWidth="1.3" /><Sh d="M98 196 L44 292 L98 272 Z" t="hD" m="mL" />
+          <path d="M222 196 L276 292 L222 272 Z" className="pf" strokeWidth="1.3" /><Sh d="M222 196 L276 292 L222 272 Z" t="hD" m="mR" />
+          <path d="M160 200 L160 276 L146 292 L146 214 Z" className="pf" strokeWidth="1" />
+          <path d={BODY} className="pf" strokeWidth="1.8" />
+          <Sh d={BODY} t="hF" m="mR" o=".85" /><Sh d={BODY} t="hF2" m="mB" o=".3" />
+          <g clipPath="url(#rClip)"><path d="M98 196 H222 V210 H98 Z" className="gf" strokeWidth=".8" /><path d="M98 226 H222 V232 H98 Z" className="kf" /></g>
+          <path className="k hair" d="M98 196 H222 M98 210 H222 M98 226 H222 M98 232 H222" />
+          {Array.from({ length: 14 }, (_, i) => <circle key={i} cx={104 + i * 8.6} cy="203" r="1.3" className="kf" strokeWidth=".3" />)}
+          <circle cx="160" cy="130" r="32" className="pf" strokeWidth="1.5" /><Bolts cx={160} cy={130} r={29} n={12} />
+          <circle cx="160" cy="130" r="22" className="kf" /><circle cx="160" cy="130" r="16" fill="url(#hL)" opacity=".5" /><circle cx="160" cy="130" r="9" className="gf" strokeWidth=".8" />
+          <path d="M150 122 Q154 116 162 116" fill="none" stroke="#f4f0e5" strokeWidth="2" strokeLinecap="round" />
+          <path className="k hair" d="M130 164 Q160 174 190 164" />
+          <rect x="114" y="256" width="92" height="14" rx="2" className="kf" />
+        </g>
+        <g className="sd sd-flame" style={st(.05, .6)}><g className="flame"><path d="M118 270 L160 408 L202 270 Z" className="gf" strokeWidth="1.4" /><path d="M138 270 L160 350 L182 270 Z" className="pf" strokeWidth=".8" />
+          <path className="k hair" d="M130 276 L158 384 M190 276 L162 384" /></g></g>
       </g>
-      <g className="flame"><path d="M118 270 L160 408 L202 270 Z" className="gf" strokeWidth="1.4" /><path d="M138 270 L160 350 L182 270 Z" className="pf" strokeWidth=".8" />
-        <path className="k hair" d="M130 276 L158 384 M190 276 L162 384" /></g>
-      <g className="k hair" fill="none" opacity=".75"><circle cx="150" cy="420" r="9" /><circle cx="178" cy="428" r="6" /><circle cx="130" cy="432" r="5" /><circle cx="108" cy="418" r="7" /><circle cx="204" cy="418" r="7" /></g>
+      <g className="px" style={{ '--d': -6 }}>
+        <g className="k hair sd sd-smoke" style={st(.1, .8)} fill="none"><circle cx="150" cy="420" r="9" /><circle cx="178" cy="428" r="6" /><circle cx="130" cy="432" r="5" /><circle cx="108" cy="418" r="7" /><circle cx="204" cy="418" r="7" /><circle cx="160" cy="436" r="11" /></g>
+      </g>
     </svg>
   )
 }
