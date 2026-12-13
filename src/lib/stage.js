@@ -136,7 +136,7 @@ export function startStage(root, store) {
 
   /* ---- artwork: which shape pair, where it sits, how it turns ---- */
   let previousMetric = -2, yaw = 0, pitch = 0
-  const acrossGlobe = (chapter) => reduce ? 0 : 1.4 * sm(seg(chapter, .48, .91))
+  const acrossGlobe = (chapter) => reduce ? 0 : .5 * sm(seg(chapter, .48, .91))
   function updateArtwork(scroll, chapter, dt, time) {
     const transitions = [[.018, .084], [.119, .183], [.219, .283], [.335, .414], [.948, .988]]
     let pair = 0
@@ -172,7 +172,7 @@ export function startStage(root, store) {
     // Each pose is [horizontal centre, vertical centre, radius as fraction of viewport height].
     const hero = heroPose()
     const standard = [.5, .44, Math.min(.229, aspect * .355)]
-    const service = [.5, .518, Math.min(compact ? .17 : .123, compact ? aspect * .36 : aspect * .26)]
+    const service = [.5, .518, Math.min(compact ? .13 : .15, compact ? aspect * .36 : aspect * .26)]
     const finish = compact ? [.5, .78, .12] : [.5, .7, Math.min(.16, aspect * .3)]
     void standard
     // the three result screens keep the shape in the middle, text on one side and a detail card on the other
@@ -188,7 +188,7 @@ export function startStage(root, store) {
       const across = sm(seg(chapter, .71, .80))
       const centreX = compact ? .5 : lerp(.265, .735, across)
       const centreY = compact ? .297 : .50
-      const radius = compact ? Math.min(.125, small * .24) : Math.min(.29, aspect * .175)
+      const radius = compact ? Math.min(.105, small * .2) : Math.min(.25, aspect * .15)
       current[0] = lerp(current[0], centreX, expanded)
       current[1] = lerp(current[1], centreY, expanded)
       current[2] = lerp(current[2], radius, expanded)
@@ -204,7 +204,7 @@ export function startStage(root, store) {
       [.14, -.34 + .2 * Math.sin(time * .4), 0],
       [.1, -.2 + .2 * Math.sin(time * .3), 0],
       [.06, -.12 + .12 * Math.sin(time * .35), 0],
-      [.2, angle * .68 + acrossGlobe(chapter), -.04],
+      [.12, angle * .5 + acrossGlobe(chapter), 0],
       [.08, -.2 + .1 * Math.sin(time * .3), -.42],
     ]
     const rotation = rotations[pair].map((value, i) => {

@@ -1,7 +1,7 @@
 import { clamp, sm, tau } from './math'
 
 /* Particle artwork for the home page. Each point has a destination in each of the six shapes:
-   hero neural network, website windows, git graph, search magnifier, agent with tools, rocket. */
+   hero neural network, website windows, git graph, search magnifier, prompt-to-agent flow, rocket. */
 export function buildHeroShapes(count) {
   let seed = 57
   function random() {
@@ -122,17 +122,46 @@ export function buildHeroShapes(count) {
     return [lens[0] + A[0] + (B[0] - A[0]) * f + .006 * gauss(), lens[1] + A[1] + (B[1] - A[1]) * f + .006 * gauss(), .01 * gauss(), pk(.5 + .4 * v, v * .9)]
   })
 
-  // Scene 4: an agent that calls tools. A core with a database, the web, code and a gear around it.
-  const tools = [[.95, .62, .4], [-.95, .62, -.4], [.95, -.62, -.4], [-.95, -.62, .4]]
-  const agentTools = shape((i, u, v) => {
-    const m = i % 8, k = Math.floor(u * 4), c = tools[k], s2 = .3
-    if (m === 0) return blob(0, 0, 0, .27, .85, 0)
-    if (m === 1 || m === 2) return [c[0] * (.2 + .6 * v) + .008 * gauss(), c[1] * (.2 + .6 * v) + .008 * gauss(), c[2] * (.2 + .6 * v) + .008 * gauss(), pk(.08, v * .5 + k * .12)]
-    const a = random() * tau
-    if (k === 0) { const r = Math.floor(random() * 3); return [c[0] + s2 * Math.cos(a), c[1] - .15 + r * .15, c[2] + s2 * Math.sin(a), pk(r === 1 ? .8 : .2, .7)] }       // database
-    if (k === 1) { const b = Math.acos(2 * random() - 1), on = Math.abs(Math.cos(b * 4)) > .9 || Math.abs(Math.sin(a * 4)) > .95; return [c[0] + s2 * Math.sin(b) * Math.cos(a), c[1] + s2 * Math.cos(b), c[2] + s2 * Math.sin(b) * Math.sin(a), pk(on ? .6 : .08, .7)] } // web
-    if (k === 2) { const e = Math.floor(random() * 12), f = random() * 2 - 1, ax = e % 3, s1 = (e >> 2) & 1 ? 1 : -1, s3 = (e >> 3) & 1 ? 1 : -1, q = [0, 0, 0]; q[ax] = f; q[(ax + 1) % 3] = s1; q[(ax + 2) % 3] = s3 * ((e & 2) ? 1 : -1); return [c[0] + q[0] * s2 * .8, c[1] + q[1] * s2 * .8, c[2] + q[2] * s2 * .8, pk(.3, .7)] } // code cube
-    const rr = s2 * (Math.floor(a / tau * 24) % 2 ? 1 : 1.25); return [c[0] + rr * Math.cos(a), c[1] + rr * Math.sin(a), c[2] + (random() - .5) * .08, pk(.5, .7)] // gear
+  // Scene 4: prompt to agent to shipped work. Tokens stream into a glowing model core,
+  // and three deliverables come out: a chart, a document and a checked badge.
+  const pBars = [[.36, .6], [.12, .45], [-.12, .55], [-.36, .35]]            // y, length of each prompt line
+  const outs = [[1.2, .5], [1.2, 0], [1.2, -.5]]
+  const quad = (A, C, B, t) => { const q = 1 - t; return [q * q * A[0] + 2 * q * t * C[0] + t * t * B[0], q * q * A[1] + 2 * q * t * C[1] + t * t * B[1]] }
+  const promptFlow = shape((i, u, v) => {
+    const m = i % 12
+    if (m <= 1) { // the prompt: lines of tokens
+      const r = Math.floor(u * 4), [y, len] = pBars[r], tp = v * 4, tk = Math.floor(tp), fr = tp % 1
+      return [-1.45 + (tk + fr * .78) * len / 4, y + .004 * gauss(), .004 * gauss(), pk(.25 + (r === 2 ? .3 : 0), (tk * len / 4) / 1.5 * .5)]
+    }
+    if (m <= 3) { // streams from the prompt into the core
+      const r = Math.floor(u * 4), y = pBars[r][0], q = quad([-.84, y], [-.56, y], [-.36, y * .2], v)
+      return [q[0] + .004 * gauss(), q[1] + .004 * gauss(), .004 * gauss(), pk(.05, .05 + v * .35)]
+    }
+    if (m <= 6) { // the core: a glowing shell, two tilted rings
+      if (m === 4) { const gx = gauss(), gy = gauss(), gz = gauss(), n = Math.hypot(gx, gy, gz) || 1, rd = random() < .6 ? .34 : .34 * Math.cbrt(random()); return [gx / n * rd, gy / n * rd, gz / n * rd, pk(.7, .5)] }
+      const a = u * tau, tilt = m === 5 ? .45 : -.45, rr = .5
+      return [rr * Math.cos(a), rr * Math.sin(a) * Math.sin(tilt) * .6, rr * Math.sin(a) * Math.cos(tilt), pk(.3, a / tau * .5 + .3)]
+    }
+    if (m === 7) { // streams out to the three results
+      const k = Math.floor(u * 3), y = outs[k][1], q = quad([.38, 0], [.72, y * .1], [.98, y], v)
+      return [q[0] + .004 * gauss(), q[1] + .004 * gauss(), .004 * gauss(), pk(.05, .55 + v * .35)]
+    }
+    const k = Math.floor(u * 3), [cx, cy] = outs[k]
+    if (k === 0) { // a bar chart
+      const j = Math.floor(random() * 4), hh = [.1, .17, .13, .27][j], bx = cx - .15 + j * .1, side = Math.floor(random() * 3), q = random()
+      const px = side === 0 ? bx : side === 1 ? bx + .07 : bx + .07 * q, py = side === 2 ? cy - .15 + hh : cy - .15 + hh * q
+      return [px, py, .004 * gauss(), pk(j === 3 ? .95 : .4, .9)]
+    }
+    if (k === 1) { // a document with lines of text
+      if (random() < .5) { const s2 = random() * 4, q = s2 % 1, side = Math.floor(s2), w = .3, h = .4
+        const px = side === 0 ? -w / 2 + w * q : side === 2 ? w / 2 - w * q : side === 1 ? w / 2 : -w / 2, py = side === 1 ? -h / 2 + h * q : side === 3 ? h / 2 - h * q : side === 0 ? -h / 2 : h / 2
+        return [cx + px, cy + py, .004 * gauss(), pk(.35, .9)] }
+      const r = Math.floor(random() * 4), len = [.2, .16, .2, .1][r]
+      return [cx - .1 + len * random(), cy + .1 - r * .07, .004 * gauss(), pk(.2, .9)]
+    }
+    if (random() < .55) { const a = random() * tau; return [cx + .2 * Math.cos(a), cy + .2 * Math.sin(a), .004 * gauss(), pk(.85, .9)] }   // a checked badge
+    const t = random(), pts = [[-.09, 0], [-.02, -.08], [.1, .09]], seg2 = t < .35 ? 0 : 1, f = seg2 === 0 ? t / .35 : (t - .35) / .65
+    return [cx + pts[seg2][0] + (pts[seg2 + 1][0] - pts[seg2][0]) * f, cy + pts[seg2][1] + (pts[seg2 + 1][1] - pts[seg2][1]) * f, .004 * gauss(), pk(1, .9)]
   })
 
   // Scene 5: a rocket. It ships.
@@ -156,7 +185,7 @@ export function buildHeroShapes(count) {
     return [r * Math.cos(a), Y0 - .02 - t * 1.05 + shift, r * Math.sin(a), pk(.55 + .45 * (1 - t), t)]
   })
 
-  const shapes = [orb, windows, commits, search, agentTools, rocket]
+  const shapes = [orb, windows, commits, search, promptFlow, rocket]
   // The position attribute gives Three.js the vertex count and each point its own random seed.
   const jitter = Float32Array.from({ length: count * 3 }, random)
   return { shapes, jitter, random }
