@@ -1,51 +1,7 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pick the shapes | Adish Shah</title>
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--accent:#e6f33a;--ink:#f2f2f2;--muted:#8a8a8e;--line:rgba(255,255,255,.08);--font:"Inter",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0}
-body{background:#070707;color:var(--ink);font:400 15px/1.45 var(--font);-webkit-font-smoothing:antialiased;padding:40px 4vw 60px}
-a{color:inherit}
-header{max-width:1200px;margin:0 auto 28px}
-header .back{display:inline-block;margin-bottom:22px;color:var(--muted);font-size:13px;text-decoration:none}
-h1{font:600 clamp(30px,4.4vw,54px)/1.02 "Space Grotesk",var(--font);letter-spacing:-.04em}
-h1 span{color:var(--muted)}
-header p{color:#b9b9be;max-width:62ch;margin-top:12px}
-.now{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.now span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#d6d6da}
-.now b{color:var(--accent);font-weight:600}
-.grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{position:relative;border-radius:16px;background:#0e0e10;border:1px solid var(--line);overflow:hidden}
-.card canvas{display:block;width:100%;aspect-ratio:5/4}
-.num{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#141400;display:grid;place-items:center;font:700 16px/1 "Space Grotesk",var(--font)}
-.meta{padding:12px 14px 14px;border-top:1px solid var(--line)}
-.meta h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
-.meta p{color:var(--muted);font-size:12.5px;margin-top:3px}
-.tag{position:absolute;top:14px;right:12px;font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(201,184,255,.16);color:#e4dcff}
-</style>
-</head>
-<body>
-<header>
-  <a class="back" href="index.html">&larr; Back to the portfolio</a>
-  <h1>Pick your shapes. <span>Reply with the numbers.</span></h1>
-  <p>Fifteen particle models about generative and agentic AI. Each one moves the way it will on the site, with light packets travelling along its paths. Tell me which number goes in which scene.</p>
-  <div class="now">
-    <span>Hero: <b>1</b></span><span>40+ properties</span><span>600+ leads</span><span>+1,767% impressions</span><span>Projects scene</span><span>Close</span>
-  </div>
-</header>
-<main class="grid" id="grid"></main>
-
-<script>
-(function(){
-'use strict';
-var TAU=Math.PI*2, N=innerWidth<700?2600:4200;
+/* The gallery of fifteen generative / agentic AI particle models. Each entry: [name, caption, tag, build(), tilt].
+   Points are [x, y, z, tint, phase]; phase says where along its path a point sits so light packets can travel. */
+export function buildGallery(N) {
+var TAU=Math.PI*2;
 var seed=11;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 function gauss(){return (rnd()+rnd()+rnd()-1.5)*.8}
 function P(x,y,z,tint,phase){return [x,y,z,tint,phase]}
@@ -169,38 +125,6 @@ S.push(['Workflow graph','Trigger, AI step, branches, actions: an n8n-style flow
     var e=ed[Math.floor(u*7)],A=nd[e[0]],B=nd[e[1]],a=[A[0]+.17,A[1],0],b=[B[0]-.17,B[1],0],t=v,sm=t*t*(3-2*t);
     return P(a[0]+(b[0]-a[0])*t+.005*gauss(),a[1]+(b[1]-a[1])*sm+.005*gauss(),.005*gauss(),.07,(a[0]+(b[0]-a[0])*t+1.35)/2.7)})}]);
 
-/* ------------------------------------------------ render */
-var grid=document.getElementById('grid'),cards=[];
-S.forEach(function(s,idx){
-  var el=document.createElement('article');el.className='card';
-  el.innerHTML='<span class="num">'+(idx+1)+'</span><span class="tag">'+s[2]+'</span><canvas></canvas><div class="meta"><h2>'+(idx+1)+'. '+s[0]+'</h2><p>'+s[1]+'</p></div>';
-  grid.appendChild(el);
-  var pts=s[3](),c=el.querySelector('canvas');
-  cards.push({c:c,ctx:c.getContext('2d'),pts:pts,tilt:s[4]==null?.2:s[4],visible:true,off:idx*.7});
-});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){cards.forEach(function(k){if(k.c===e.target)k.visible=e.isIntersecting})})});
-cards.forEach(function(k){io.observe(k.c)});
-function size(){var d=Math.min(devicePixelRatio||1,2);cards.forEach(function(k){var r=k.c.getBoundingClientRect();k.c.width=r.width*d;k.c.height=r.height*d;k.d=d})}
-addEventListener('resize',size);size();
-var LV=[200,184,255],LM=[220,244,90],LEVELS=10,bucket=[];for(var b=0;b<LEVELS;b++)bucket.push([]);
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(now){
-  requestAnimationFrame(draw);
-  var t=reduce?0:now/1000;
-  cards.forEach(function(k){
-    if(!k.visible)return;
-    var ctx=k.ctx,W=k.c.width,H=k.c.height,sc=Math.min(W,H)*.34,yaw=.5*Math.sin(t*.35+k.off)+.2,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(k.tilt),sp=Math.sin(k.tilt);
-    ctx.globalCompositeOperation='source-over';ctx.fillStyle='#0e0e10';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
-    for(var b=0;b<LEVELS;b++)bucket[b].length=0;
-    for(var i=0;i<k.pts.length;i++){var p=k.pts[i],x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1]*cp-z*sp,z2=p[1]*sp+z*cp,f=3.2/(3.2+z2);
-      var fp=((p[4]*2-t*.3)%1+1)%1,pulse=Math.min(1,(fp<.025?fp/.025:1)*Math.exp(-fp*9)*1.5),tint=Math.min(1,p[3]+pulse*.85);
-      var lvl=Math.min(LEVELS-1,Math.floor(tint*LEVELS));bucket[lvl].push(W/2+x*sc*f,H/2-y*sc*f,(.9+pulse*.9)*k.d*f*(z2<0?1.15:.85));}
-    for(b=0;b<LEVELS;b++){var tt=b/(LEVELS-1),r=Math.round(LV[0]+(LM[0]-LV[0])*tt),g=Math.round(LV[1]+(LM[1]-LV[1])*tt),bl=Math.round(LV[2]+(LM[2]-LV[2])*tt);
-      ctx.fillStyle='rgba('+r+','+g+','+bl+','+(.38+.5*tt)+')';var a=bucket[b];for(var j=0;j<a.length;j+=3)ctx.fillRect(a[j],a[j+1],a[j+2],a[j+2]);}
-  });
+
+  return S.map(function (s) { return { name: s[0], desc: s[1], tag: s[2], tilt: s[4] == null ? .2 : s[4], pts: s[3]() } })
 }
-requestAnimationFrame(draw);
-})();
-</script>
-</body>
-</html>
