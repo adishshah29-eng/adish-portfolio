@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../App'
 import { WA, CV, bestWork } from '../data/metrics'
-import { Defs, Bust, Screen, Dial, Chip, Plug, Windows, Commits, Growth, Tools, Rocket } from '../v2/Art'
+import { Defs, Bust, Screen, Dial, Chip, Plug, Windows, Commits, Growth, Tools, Rocket, Hud } from '../v2/Art'
 
 const YEARS = [2024, 2025, 2026, 2027, 2028]
 const pc = (y) => (y - 2024) / 5 * 100
@@ -55,14 +55,15 @@ export default function V2() {
 
       {/* HERO */}
       <header className="hero" id="top">
+        <div className="hud" aria-hidden="true"><Hud /></div>
         <div className="sun" />
         <div className="name" aria-hidden="true"><small>Hello, I’m</small>Adish</div>
-        <div className="w w1"><Screen kind="bars" title="DATA" /></div>
-        <div className="w w2"><Dial /></div>
-        <div className="w w3"><Chip /></div>
-        <div className="w w4"><Screen kind="lines" title="AGENT" /></div>
-        <div className="w w5"><Plug /></div>
-        <div className="w w6"><Screen kind="warn" title="LEAD" /></div>
+        <div className="w w1"><div className="sc"><i className="tape" /><Screen kind="bars" title="DATA" /></div></div>
+        <div className="w w2"><div className="sc"><i className="tape" /><Dial /></div></div>
+        <div className="w w3"><div className="sc"><i className="tape" /><Chip /></div></div>
+        <div className="w w4"><div className="sc"><i className="tape" /><Screen kind="lines" title="AGENT" /></div></div>
+        <div className="w w5"><div className="sc"><i className="tape" /><Plug /></div></div>
+        <div className="w w6"><div className="sc"><i className="tape" /><Screen kind="warn" title="LEAD" /></div></div>
         <Bust />
         <div className="copy">
           <span className="tagline">Full stack + AI developer · DJSCE, Mumbai</span>
