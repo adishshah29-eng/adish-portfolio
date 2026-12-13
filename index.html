@@ -294,7 +294,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <button type="button" data-go="0.85">Experience</button>
   </nav>
   <a class="btn cv" href="assets/Adish-Shah-Resume.pdf" download>Download CV</a>
-  <a class="btn book" href="#book" data-go="1">Get in touch</a>
+  <a class="btn book" href="https://wa.me/919819486535?text=Hi%20Adish%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk." target="_blank" rel="noopener">Get in touch</a>
 </nav>
 
 <div id="spacer"></div>
@@ -401,7 +401,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2>Let's build <span>something that ships.</span></h2>
     <p>Tell me what you want to build and I will reply with how I would approach it.</p>
     <div class="actions close-links" id="book">
-      <a class="primary" href="mailto:adishshah29@gmail.com">Email me</a>
+      <a class="primary" href="https://wa.me/919819486535?text=Hi%20Adish%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk." target="_blank" rel="noopener">Message me on WhatsApp</a>
       <a class="second" href="https://www.linkedin.com/in/adishshah29" target="_blank" rel="noopener">LinkedIn</a>
       <a class="second" href="https://github.com/adishshah29-eng" target="_blank" rel="noopener">GitHub</a>
       <a class="second" href="assets/Adish-Shah-Resume.pdf" download>Download CV</a>
@@ -498,12 +498,12 @@ function gauss(){return (random()+random()+random()-1.5)*.8}
 
 // Hero: a layered neural network. Every node joins every node in the next layer.
 const netLayers=(function(){
-  const sizes=[4,7,8,7,4],xs=[-1.05,-.52,0,.52,1.05];
+  const sizes=[4,7,8,7,4],xs=[-1.5,-.75,0,.75,1.5];
   return sizes.map(function(n,L){
     const layer=[];
     for(let k=0;k<n;k++){
       const t=(k+.5)/n;
-      layer.push([xs[L],(t-.5)*(n>5?1.45:1.1),Math.sin(k*2.4+L*1.3)*.34]);
+      layer.push([xs[L],(t-.5)*(n>5?1.7:1.25),Math.sin(k*2.4+L*1.3)*.34]);
     }
     return layer;
   });
@@ -688,7 +688,7 @@ const orbLabels=$('#orbLabels');
 let orbOpen=false, orbSpread=0;
 
 const orbTip=$('#orbTip');
-orbTip.textContent=matchMedia('(hover:hover)').matches?'Hover the sphere for my stack':'Tap the sphere for my stack';
+orbTip.textContent=matchMedia('(hover:hover)').matches?'Hover the network for my stack':'Tap the network for my stack';
 function revealServices(open){
   if(orbOpen===open)return;
   orbOpen=open;
@@ -757,7 +757,7 @@ function roamStep(dt,time){
 }
 function heroPose(){
   const aspect=W/Hh;
-  return [.5,W<=800?.585:.65,Math.min(aspect*.375,W<=800?.18:.235)];
+  return [.5,W<=800?.585:.6,Math.min(aspect*.375,W<=800?.125:.3)];
 }
 
 function updateServices(scroll,dt,time){
@@ -887,7 +887,7 @@ function resize(){
   W=innerWidth;Hh=innerHeight;DPR=Math.min(devicePixelRatio||1,innerWidth<=800?1.5:2);
   const [,centre,radius]=heroPose();
   orbButton.style.top=(centre*Hh)+'px';
-  orbButton.style.width=(2*radius*Hh)+'px';
+  orbButton.style.width=(2.6*radius*Hh)+'px';
   if(renderer){
     renderer.setPixelRatio(DPR);
     renderer.setSize(W,Hh,false);
