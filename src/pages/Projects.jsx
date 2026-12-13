@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../App'
 import { P, SHOTS, CATS, OUT, BEST } from '../data/projects'
 import { WA, CV } from '../data/metrics'
+import { Defs, Windows } from '../v2/Art'
 
 const LABEL = { ai: 'AI agent', ml: 'Machine learning', crm: 'CRM and leads', fullstack: 'Full-stack app', web: 'Frontend', clubs: 'Hackathon / club' }
 const BY_ID = Object.fromEntries(P.map((p) => [p.id, p]))
@@ -60,25 +61,30 @@ export default function Projects() {
     return l.sort(sort === 'recent' ? byRecent : (a, b) => (b.mine || 0) - (a.mine || 0))
   }, [cat, sort])
   const f = FEATURED, max = TOP[0].mine
+  useEffect(() => { const prev = document.body.style.background; document.body.style.background = '#e8e3d6'; return () => { document.body.style.background = prev } }, [])
 
   return (
-    <div className="pg-projects">
+    <div className="pg-v2 pg-projects">
+      <Defs />
       <nav id="pill" aria-label="Main">
         <Link className="ico" to="/" aria-label="Home"><b>{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</b></Link>
-        <Link className="lnk" to="/">Home</Link>
-        <Link className="lnk" to="/projects" aria-current="page">Projects</Link>
-        <a className="lnk cvl" href={CV} download>CV</a>
-        <Ext className="btn book" href={WA}>Get in touch</Ext>
+        <Link to="/">Home</Link>
+        <Link to="/projects" aria-current="page">Projects</Link>
+        <a className="btn ghost" href={CV} download>Download CV</a>
+        <Ext className="btn solid" href={WA}>Get in touch</Ext>
       </nav>
 
       <main className="wrap">
-        <header>
+        <header className="ph">
+          <div>
           <span className="chip"><span className="dot" />Projects</span>
           <h1>Everything I've built. <span>Minus the duplicates.</span></h1>
           <p className="lede">Chosen from my 55 GitHub repositories. Copies, forks, empty repos and coursework are merged or left out (the full list is at the bottom). Each card says what it is, what I did, what I used, and how many of the commits are mine. Some commits were written with Claude Code in my sessions; the cards say so.</p>
           <div className="stats" id="stats">
             {[[P.length, 'Projects'], ['55', 'Repositories'], ['519', 'My commits'], [fmt(LATEST), 'Last push']].map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}
           </div>
+          </div>
+          <div className="art ph-art"><Windows /></div>
         </header>
 
         {/* most contributed */}
@@ -89,7 +95,7 @@ export default function Projects() {
             <h2>{f.name}. <span>My biggest project.</span></h2>
             <p>{f.what}</p>
             <Did items={f.did} />
-            <div className="big"><b>{f.mine}</b><span>commits in the main repository, the most of any project I have worked on.</span></div>
+            <div className="bignum"><b>{f.mine}</b><span>commits in the main repository, the most of any project I have worked on.</span></div>
             <Stack items={f.stack} />
             <div className="links">
               <Ext className="go" href={f.live}>Visit site ↗</Ext>
@@ -150,7 +156,7 @@ export default function Projects() {
           </details>
         </section>
 
-        <footer>
+        <footer className="pfoot">
           <span>© 2026 Adish Shah · Mumbai</span>
           <span><Ext href="https://github.com/adishshah29-eng">GitHub</Ext> · <Ext href="https://www.linkedin.com/in/adishshah29">LinkedIn</Ext> · <Link to="/">Home</Link></span>
         </footer>

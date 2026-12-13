@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { usePageMeta } from '../App'
 import { WA, CV, bestWork } from '../data/metrics'
 import usage from '../data/claudeUsage.json'
-import { Defs, Bust, Screen, Dial, Chip, Plug, Windows, Commits, Growth, Tools, Rocket, Hud, UsageChart } from '../v2/Art'
+import { Defs, Bust, Screen, Dial, Chip, Plug, Windows, Commits, Growth, Tools, Rocket, Hud, UsageChart, ClaudeSparks } from '../v2/Art'
 
 const fmtDay = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const YEARS = [2024, 2025, 2026, 2027, 2028]
@@ -48,7 +48,7 @@ function useScenes(root) {
         art: node.querySelector('.art, .rocket'), sheets: [...node.querySelectorAll('.sheet')],
         stage: hero ? q1('.stage3', node) : null, layers: hero ? [...node.querySelectorAll('.L')] : [],
         name: hero ? q1('.name', node) : null, sun: hero ? q1('.sun', node) : null, hud: hero ? q1('.hud', node) : null, copy: hero ? q1('.copy', node) : null, cap: hero ? q1('.pincap', node) : null, pin: hero ? q1('.pin', node) : null, veil: hero ? q1('.veil', node) : null, bust: hero ? q1('.bust', node) : null,
-        wl: hero ? [...node.querySelectorAll('.w1,.w2,.w3')] : [], wr: hero ? [...node.querySelectorAll('.w4,.w5,.w6')] : [],
+        wl: hero ? [...node.querySelectorAll('.w1,.w2,.w3')] : [], wr: hero ? [...node.querySelectorAll('.w4,.w5,.w6,.w7')] : [],
       }
     })
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scenes.forEach((s) => s.node.style.setProperty('--p', 1)); return }
@@ -104,15 +104,14 @@ function useScenes(root) {
 
 /* Experiment: the whole portfolio as a paper-and-ink illustration (route /v2). */
 export default function V2() {
-  usePageMeta('Adish Shah | Full-stack developer and AI builder (paper edition)', 'An experimental paper-and-ink version of the portfolio.')
+  usePageMeta('Adish Shah | Full-stack developer and AI builder, Mumbai', 'Full-stack developer and AI builder in Mumbai. Next.js, Supabase and LLM agents: a Meta Ads CRM, a WhatsApp lead bot and a multi-agent data analyst.')
   const root = useRef(null)
   useReveal(root)
   useScenes(root)
   useEffect(() => {
-    const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m)
     const prev = document.body.style.background, sb = document.documentElement.style.scrollBehavior
     document.body.style.background = '#e8e3d6'; document.documentElement.style.scrollBehavior = 'smooth'
-    return () => { m.remove(); document.body.style.background = prev; document.documentElement.style.scrollBehavior = sb }
+    return () => { document.body.style.background = prev; document.documentElement.style.scrollBehavior = sb }
   }, [])
 
   return (
@@ -144,12 +143,14 @@ export default function V2() {
             <div className="w w4"><div className="sc"><i className="tape" /><Screen kind="lines" title="AGENT" /></div></div>
             <div className="w w5"><div className="sc"><i className="tape" /><Plug /></div></div>
             <div className="w w6"><div className="sc"><i className="tape" /><Screen kind="warn" title="LEAD" /></div></div>
+            <div className="w w7"><div className="sc"><i className="tape" /><ClaudeSparks u={usage} /></div></div>
           </div>
         </div>
         <div className="copy">
           <span className="tagline">Full stack + AI developer · DJSCE, Mumbai</span>
           <h1>I build full-stack apps and AI agents. <span>Next.js, Supabase, Python and LLMs.</span></h1>
           <div className="cta"><a className="btn solid" href={WA} target="_blank" rel="noopener">Message me on WhatsApp</a><Link className="btn ghost" to="/projects">All projects</Link></div>
+          <a className="cstrip" href="#claude"><i /> Built with Claude · <b>{(usage.tokens / 1e9).toFixed(2)}B</b> tokens · <b>{usage.activeDays}</b> days</a>
         </div>
         <div className="veil" aria-hidden="true" />
         <div className="pincap" aria-hidden="true"><span>Prompt in.</span> <span>Agent works.</span> <em className="serif">Shipped.</em></div>
@@ -243,7 +244,7 @@ export default function V2() {
         </div>
         <div className="rocket"><Rocket /></div>
       </section>
-      <footer>© 2026 Adish Shah · Mumbai · <Link to="/">Back to the dotted version</Link></footer>
+      <footer>© 2026 Adish Shah · Mumbai · <Link to="/projects">All projects</Link></footer>
       </main>
     </div>
   )

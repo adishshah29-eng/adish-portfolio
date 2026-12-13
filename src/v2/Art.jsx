@@ -620,3 +620,43 @@ export function UsageChart({ data }) {
     </svg>
   )
 }
+
+/* an original ink "spark" (radiating, tapered rays around a gold hub), one for the total and one per model */
+const spark = (cx, cy, r, n = 12, hub = .22) => {
+  const rays = []
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + .12, len = r * (i % 2 ? .62 : 1) * (i % 5 === 0 ? 1.08 : 1), w = .2 - (i % 2 ? .05 : 0)
+    const p = (ang, rr) => `${(cx + rr * Math.cos(ang)).toFixed(1)} ${(cy + rr * Math.sin(ang)).toFixed(1)}`
+    rays.push(`M${p(a - w, r * hub)} L${p(a, len)} L${p(a + w, r * hub)} Z`)
+  }
+  return rays
+}
+export function ClaudeSparks({ u }) {
+  const tot = Object.values(u.families).reduce((a, f) => a + f.cost, 0)
+  const fam = Object.entries(u.families).sort((a, b) => b[1].cost - a[1].cost).slice(0, 3)
+  const big = spark(70, 62, 52, 14, .2)
+  return (
+    <div className="cc">
+      <svg viewBox="0 0 250 124" aria-hidden="true">
+        <g>
+          {big.map((d, i) => <path key={i} d={d} className="kf" strokeWidth=".6" />)}
+          <path d={big.filter((_, i) => i % 2 === 0).join(' ')} fill="url(#hL)" opacity=".5" />
+          <circle cx="70" cy="62" r="13" className="gf" strokeWidth="1" /><circle cx="70" cy="62" r="18" fill="none" stroke={INK} strokeWidth=".6" strokeDasharray="1.5 2.5" />
+        </g>
+        {fam.map(([n, f], i) => {
+          const cx = 136 + (i % 2) * 44, cy = 28 + i * 34 - (i % 2) * 0, r = 11 + f.cost / tot * 16
+          return (
+            <g key={n}>
+              {spark(cx, cy, r, 10, .22).map((d, k) => <path key={k} d={d} className="kf" strokeWidth=".4" />)}
+              <circle cx={cx} cy={cy} r="3" className="gf" strokeWidth=".6" />
+              <text x={cx + r + 6} y={cy - 1} className="mono" style={{ fontSize: 7.5 }}>{n.toUpperCase()}</text>
+              <text x={cx + r + 6} y={cy + 8} className="mono sm">{Math.round(f.cost / tot * 100)}% SPEND</text>
+            </g>
+          )
+        })}
+      </svg>
+      <div className="ccn"><b>{(u.tokens / 1e9).toFixed(2)}B</b><span>tokens of Claude</span></div>
+      <div className="ccs"><span><b>{(u.output / 1e6).toFixed(1)}M</b> written</span><span><b>{u.activeDays}</b> days building</span></div>
+    </div>
+  )
+}

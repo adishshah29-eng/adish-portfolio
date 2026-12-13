@@ -81,7 +81,7 @@ svg{overflow:visible}
 .hero .bust{position:absolute;left:50%;bottom:-2px;height:77vh;width:auto;transform:translateX(-50%);}
 .w{position:absolute;z-index:2;opacity:.95}.w svg{width:100%;height:auto;display:block}
 .w1{left:5vw;top:15vh;width:10vw;min-width:96px}.w2{left:13vw;top:44vh;width:6vw;min-width:60px}.w3{left:6vw;top:56vh;width:6.4vw;min-width:60px}
-.w4{right:6vw;top:13vh;width:10vw;min-width:96px}.w5{right:8vw;top:42vh;width:8vw;min-width:84px}.w6{right:18vw;top:60vh;width:8vw;min-width:84px}
+.w4{right:6vw;top:13vh;width:10vw;min-width:96px}.w5{right:3.5vw;top:68vh;width:8vw;min-width:84px}.w6{right:14vw;top:75vh;width:7vw;min-width:76px}
 .hero .copy{position:absolute;z-index:5;left:3.5vw;bottom:6vh;max-width:330px}
 .tagline{display:inline-block;margin-bottom:12px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper2);font:600 11px var(--mono);letter-spacing:.05em}
 .hero h1{font:600 clamp(20px,2.1vw,28px)/1.12 var(--disp);letter-spacing:-.03em}
@@ -221,3 +221,16 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .txt .fine{margin-top:10px;font-size:12px;color:var(--muted)}.fine code{font:600 11px var(--mono);background:rgba(21,20,15,.07);padding:1px 5px;border-radius:4px}
 .usage .art::before,.usage .art::after{width:86%}
 @media(max-width:860px){.usage .art{margin-top:56px}.usage .art::before,.usage .art::after{width:92%}}
+
+/* hero: the Claude numbers card */
+.w7{right:4vw;top:33vh;width:19vw;min-width:250px;max-width:340px}
+.w7 .sc{padding:10px 12px 12px}
+.cc svg{width:100%;height:auto;display:block}
+.ccn{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.ccn b{font:700 clamp(30px,3vw,44px)/1 var(--disp);letter-spacing:-.06em;background:linear-gradient(transparent 64%,rgba(199,154,74,.65) 64%)}
+.ccn span{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ccs{display:flex;gap:14px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font:600 10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ccs b{color:var(--ink);font-size:12px}
+.cstrip{display:none;align-items:center;gap:7px;margin-top:12px;padding:7px 11px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper2);font:600 11px var(--mono);letter-spacing:.02em;width:max-content;max-width:100%}
+.cstrip i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--ink)}
+@media(max-width:860px){.cstrip{display:inline-flex}}
