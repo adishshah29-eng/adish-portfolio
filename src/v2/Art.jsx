@@ -579,3 +579,44 @@ export function Hud() {
     </svg>
   )
 }
+
+/* daily Claude tokens as engraved bars, one per day of the span, plus the model split by estimated spend */
+export function UsageChart({ data }) {
+  const t0 = Date.parse(data.from), DAY = 864e5
+  const span = Math.round((Date.parse(data.to) - t0) / DAY) + 1
+  const max = Math.max(...data.days.map((d) => d[1])), X = (o) => 44 + o * (452 / (span - 1)), BW = 452 / span * .74, BASE = 286, HMAX = 210
+  const fam = Object.entries(data.families).sort((a, b) => b[1].cost - a[1].cost), tot = fam.reduce((a, [, f]) => a + f.cost, 0)
+  let acc = 0
+  const peak = data.days.reduce((a, d) => (d[1] > a[1] ? d : a))
+  const ticks = [0, 15, 31, span - 1].filter((o, i, arr) => arr.indexOf(o) === i)
+  const lab = (o) => new Date(t0 + o * DAY).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).toUpperCase()
+  return (
+    <svg viewBox="0 0 540 380" role="img" aria-label={`Illustration: bars of Claude tokens used per day over ${span} days`}>
+      <g className="k hair" opacity=".4">{Array.from({ length: 7 }, (_, i) => <path key={i} d={`M36 ${BASE - i * 35} H504`} />)}</g>
+      <path className="k" strokeWidth="1.6" d={`M36 ${BASE - HMAX - 10} V${BASE} H508`} />
+      {data.days.map(([d, tk], i) => {
+        const o = Math.round((Date.parse(d) - t0) / DAY), h = Math.max(6, tk / max * HMAX), x = X(o), y = BASE - h, g = d === peak[0], a = .04 + o / span * .6
+        const body = `M${x} ${BASE} V${y} H${x + BW} V${BASE} Z`
+        return (
+          <g key={d} className="sd sd-grow" style={st(a, a + .22)}>
+            <path d={body} className="pf" strokeWidth=".9" /><Sh d={body} t={g ? 'dotsG' : 'hF'} m="mR" /><Sh d={body} t="hF2" m="mB" o=".35" />
+            <path d={`M${x + BW} ${BASE} V${y} L${x + BW + 3} ${y - 2.4} V${BASE - 2.4} Z`} className="kf" strokeWidth=".4" />
+            <path d={`M${x} ${y} L${x + 3} ${y - 2.4} H${x + BW + 3} L${x + BW} ${y} Z`} className={g ? 'gf' : 'pf'} strokeWidth=".7" />
+          </g>
+        )
+      })}
+      {ticks.map((o) => <g key={o}><path className="k hair" d={`M${X(o) + BW / 2} ${BASE} v6`} /><text x={X(o) + BW / 2} y={BASE + 18} textAnchor="middle" className="mono">{lab(o)}</text></g>)}
+      <g className="sd sd-fade" style={st(.55, .8)}>
+        <path className="k hair" d={`M${X(Math.round((Date.parse(peak[0]) - t0) / DAY)) + 12} ${BASE - HMAX + 4} L${X(Math.round((Date.parse(peak[0]) - t0) / DAY)) + 60} ${BASE - HMAX - 8}`} />
+        <text x={X(Math.round((Date.parse(peak[0]) - t0) / DAY)) + 64} y={BASE - HMAX - 6} className="mono">PEAK DAY</text>
+        <text x={X(Math.round((Date.parse(peak[0]) - t0) / DAY)) + 64} y={BASE - HMAX + 6} className="mono sm">{Math.round(peak[1] / 1e6)}M TOKENS</text>
+      </g>
+      {/* model split by estimated spend */}
+      <g transform="translate(36 322)" className="sd sd-fade" style={st(.5, .8)}>
+        <rect width="468" height="16" className="pf" strokeWidth="1.2" />
+        {fam.map(([n, f], i) => { const w = f.cost / tot * 468, x = acc; acc += w; return <g key={n}><rect x={x} width={w} height="16" fill={i === 0 ? 'url(#hD)' : i === 1 ? 'url(#hF)' : i === 2 ? '#c79a4a' : '#f4f0e5'} stroke={INK} strokeWidth=".8" /></g> })}
+        {(() => { let a2 = 0; return fam.filter(([, f]) => f.cost / tot > .02).map(([n, f]) => { const w = f.cost / tot * 468, x = a2; a2 += w; return <text key={n} x={x + 4} y="34" className="mono sm" style={{ opacity: 1 }}>{n.toUpperCase()} {Math.round(f.cost / tot * 100)}%</text> }) })()}
+      </g>
+    </svg>
+  )
+}

@@ -212,3 +212,12 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 .needle{animation:none}
 .hero .bust,.hero .name,.hero .sun,.hero .hud,.hero .copy,.hero .w{will-change:transform}
+
+/* usage section */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:22px 0 12px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.tiles div{padding:14px 12px 12px;border-left:1px solid var(--line)}.tiles div:first-child{border-left:0;padding-left:0}
+.tiles b{display:block;font:700 clamp(26px,2.8vw,40px)/1 var(--disp);letter-spacing:-.05em}
+.tiles span{display:block;margin-top:6px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.txt .fine{margin-top:10px;font-size:12px;color:var(--muted)}.fine code{font:600 11px var(--mono);background:rgba(21,20,15,.07);padding:1px 5px;border-radius:4px}
+.usage .art::before,.usage .art::after{width:86%}
+@media(max-width:860px){.usage .art{margin-top:56px}.usage .art::before,.usage .art::after{width:92%}}

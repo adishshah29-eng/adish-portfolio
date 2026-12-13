@@ -2,8 +2,10 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../App'
 import { WA, CV, bestWork } from '../data/metrics'
-import { Defs, Bust, Screen, Dial, Chip, Plug, Windows, Commits, Growth, Tools, Rocket, Hud } from '../v2/Art'
+import usage from '../data/claudeUsage.json'
+import { Defs, Bust, Screen, Dial, Chip, Plug, Windows, Commits, Growth, Tools, Rocket, Hud, UsageChart } from '../v2/Art'
 
+const fmtDay = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const YEARS = [2024, 2025, 2026, 2027, 2028]
 const pc = (y) => (y - 2024) / 5 * 100
 const BARS = [['B.Tech, AI and ML', 2024, 2028.45, 0, false], ['Resunova', 2026.42, 2026.67, 1, false], ['Parmar Properties', 2026.42, 2026.95, 2, true]]
@@ -37,7 +39,7 @@ function useScenes(root) {
   useEffect(() => {
     const el = root.current
     const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v))
-    const fmt = (c, q) => (c.dataset.pre || '') + Math.round(+c.dataset.count * q).toLocaleString('en-US') + (c.dataset.suf || '')
+    const fmt = (c, q) => { const dec = +(c.dataset.dec || 0), v = +c.dataset.count * q; return (c.dataset.pre || '') + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + (c.dataset.suf || '') }
     const q1 = (n, k = el) => k.querySelector(n)
     const scenes = [...el.querySelectorAll('[data-scene]')].map((node) => {
       const hero = node.dataset.scene === 'hero'
@@ -208,6 +210,23 @@ export default function V2() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* BUILT WITH CLAUDE */}
+      <section className="plate rev usage" id="claude" data-scene="plate">
+        <div className="txt rv">
+          <span className="fig">FIG. 06 · BUILT WITH CLAUDE</span>
+          <div className="num" data-count={(usage.tokens / 1e9).toFixed(3)} data-dec="2" data-suf="B">{(usage.tokens / 1e9).toFixed(2)}B</div>
+          <h2>Tokens of Claude, {Math.round((Date.parse(usage.to) - Date.parse(usage.from)) / 864e5) + 1} days</h2>
+          <p>Counted from my own Claude Code usage logs, {fmtDay(usage.from)} to {fmtDay(usage.to)}. Most of it is Claude re-reading the project between steps; the part it actually wrote is below.</p>
+          <div className="tiles">
+            <div><b data-count={(usage.output / 1e6).toFixed(2)} data-dec="2" data-suf="M">{(usage.output / 1e6).toFixed(2)}M</b><span>tokens Claude wrote</span></div>
+            <div><b data-count={usage.activeDays}>{usage.activeDays}</b><span>days of building</span></div>
+            <div><b data-count={Math.round(usage.cost)} data-pre="$">${Math.round(usage.cost)}</b><span>at API list prices</span></div>
+          </div>
+          <p className="fine">Totals only, from <code>ccusage</code>. The dollar figure is an estimate at list prices, not a bill. Updated {fmtDay(usage.updated)}.</p>
+        </div>
+        <div className="art"><UsageChart data={usage} /></div>
       </section>
 
       {/* CLOSE */}
