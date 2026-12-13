@@ -59,8 +59,8 @@ svg{overflow:visible}
 
 /* hero */
 .hero{position:relative;min-height:100vh;overflow:hidden}
-.stage3{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.L{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;will-change:transform;animation:lin 1s .1s both}
+.stage3{position:absolute;inset:0;will-change:transform}
+.L{position:absolute;inset:0;pointer-events:none;will-change:transform}
 @keyframes lin{from{opacity:0}}
 .sun{position:absolute;left:50%;top:58%;width:min(62vh,50vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-44%);
   background:radial-gradient(circle at 36% 30%,#e3bb66,#c79a4a 55%,#ad7f36);
@@ -156,7 +156,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 }
 
 /* collage scraps: torn paper with a shadow and a strip of tape */
-.w .sc{position:relative;padding:7px;background:#f6f2e7;clip-path:polygon(0 3%,6% 0,15% 2%,28% 0,44% 2%,60% 0,76% 2%,90% 0,100% 3%,98% 20%,100% 38%,97% 56%,100% 74%,98% 90%,100% 100%,84% 98%,66% 100%,50% 97%,34% 100%,18% 98%,0 100%,2% 78%,0 58%,3% 40%,0 22%)}
+.w .sc{position:relative;padding:7px;background:#f6f2e7;box-shadow:2px 3px 0 rgba(21,20,15,.2),0 0 0 1px rgba(21,20,15,.28)}
 .w .sc::after{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
 .w .tape{position:absolute;z-index:2;top:-5px;left:50%;width:42%;height:13px;transform:translateX(-50%) rotate(-3deg);background:rgba(199,154,74,.55);box-shadow:0 0 0 .5px rgba(21,20,15,.25)}
 .w1{transform:rotate(-4deg)}.w2{transform:rotate(5deg)}.w3{transform:rotate(-2deg)}.w4{transform:rotate(3deg)}.w5{transform:rotate(-5deg)}.w6{transform:rotate(4deg)}
@@ -201,3 +201,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 /* inside the illustrations the pulses ride the scroll instead of a clock: no always-on repaint */
 .art .flow,.rocket .flow{animation:none;stroke-dashoffset:calc(var(--p,0)*-330)}
 .rocket .flame{animation:none}
+
+.needle{animation:none}
+.hero .bust,.hero .name,.hero .sun,.hero .hud,.hero .copy,.hero .w{will-change:transform}

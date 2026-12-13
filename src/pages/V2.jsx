@@ -66,7 +66,7 @@ function useScenes(root) {
         if (s.hero) {
           const hp = clamp(-r.top / (r.height * .9)), mx = fine ? (cx / vw) * 2 - 1 : 0, my = fine ? (cy / vh) * 2 - 1 : 0
           s.stage.style.transform = `perspective(1500px) rotateY(${(mx * 4.5).toFixed(2)}deg) rotateX(${(-my * 3.2).toFixed(2)}deg)`
-          s.layers.forEach((l) => { const d = +l.dataset.d, z = +l.dataset.z; l.style.transform = `translate3d(${(-mx * d).toFixed(1)}px,${(-my * d * .7).toFixed(1)}px,${z}px)` })
+          s.layers.forEach((l) => { const d = +l.dataset.d, z = +l.dataset.z; l.style.transform = `translate(${(-mx * d).toFixed(1)}px,${(-my * d * .7).toFixed(1)}px) scale(${(1 + z / 1400).toFixed(3)})` })
           s.name.style.translate = `0 ${(-hp * 9).toFixed(2)}vh`; s.name.style.opacity = (1 - hp * .7).toFixed(3)
           s.sun.style.scale = (1 + hp * .3).toFixed(3); s.hud.style.rotate = (hp * 55).toFixed(2) + 'deg'
           s.copy.style.translate = `0 ${(hp * 5).toFixed(2)}vh`; s.copy.style.opacity = clamp(1 - hp * 1.5).toFixed(3)
