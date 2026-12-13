@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../App'
 import { WA, CV, bestWork } from '../data/metrics'
-import { Defs, Bust, Screen, Dial, Chip, Plug, Windows, Chat, Growth, Tools, Rocket } from '../v2/Art'
+import { Defs, Bust, Screen, Dial, Chip, Plug, Windows, Commits, Growth, Tools, Rocket } from '../v2/Art'
 
 const YEARS = [2024, 2025, 2026, 2027, 2028]
 const pc = (y) => (y - 2024) / 5 * 100
@@ -11,13 +11,13 @@ const BARS = [['B.Tech, AI and ML', 2024, 2028.45, 0, false], ['Resunova', 2026.
 const PLATES = [
   { id: 'work', fig: 'FIG. 01', num: '26', label: 'Projects built', art: <Windows />,
     text: 'Chosen from 55 GitHub repositories. 19 are live on the web and every one shows what I used and what I did.',
-    notes: ['Next.js and Supabase apps with real users', 'A CRM, a store, club sites and 3D landing pages', 'Open code, with the commit count on each'] },
-  { id: 'leads', fig: 'FIG. 02', num: '600+', label: 'Leads handled a month', art: <Chat />, rev: true,
-    text: 'Across 5 Meta ad accounts, saved by a webhook the moment a form is submitted, then answered on WhatsApp.',
-    notes: ['A lead is saved in seconds', 'The bot stops on a reply, STOP or 3 ignored messages', 'Unanswered questions go to a person'] },
+    notes: ['AI agents and ML models', 'A CRM, a store and club sites', 'Open code, with the commit count on each'] },
+  { id: 'leads', fig: 'FIG. 02', num: '519', label: 'Commits across my projects', art: <Commits />, rev: true,
+    text: '75 of them in the Parmar Properties company repo. Some were written with Claude Code in my sessions, and the project cards say which.',
+    notes: ['Solo projects and team repos', 'Tests and CI where it matters', 'All the code is open on GitHub'] },
   { id: 'seo', fig: 'FIG. 03', num: '+1,767%', label: 'Google impressions', art: <Growth />,
     text: '859 impressions and 42 clicks in 28 days on parmarproperties.in, with 51 pages indexed (Google Search Console).',
-    notes: ['A page for every property', 'Structured data and a sitemap', 'A speed and security audit'] },
+    notes: ['A page for every listing', 'Structured data and a sitemap', 'A speed and security audit'] },
 ]
 
 function useReveal(root) {

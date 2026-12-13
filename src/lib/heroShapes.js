@@ -1,7 +1,7 @@
 import { clamp, sm, tau } from './math'
 
 /* Particle artwork for the home page. Each point has a destination in each of the six shapes:
-   hero neural network, skyline, lead funnel, search magnifier, agent with tools, rocket. */
+   hero neural network, website windows, git graph, search magnifier, agent with tools, rocket. */
 export function buildHeroShapes(count) {
   let seed = 57
   function random() {
@@ -60,56 +60,49 @@ export function buildHeroShapes(count) {
     return [A[0] + (B[0] - A[0]) * v + .004 * gauss(), A[1] + (B[1] - A[1]) * v + .004 * gauss(), A[2] + (B[2] - A[2]) * v + .004 * gauss(), pk(info.on ? .05 : 0, phase)]
   })
 
-  // Scene 1: a skyline of towers. Listings going live: windows light up, signals climb the edges.
-  const towers = [[-1.15, -.2, .26, .75], [-.75, .25, .22, 1.35], [-.35, -.3, .28, 1.0], [.05, .2, .3, 1.7], [.45, -.25, .24, 1.15], [.85, .25, .27, 1.5], [1.2, -.15, .22, .8], [-.55, .62, .2, .55], [.6, .62, .2, .65]]
-  const GY = -.85, hash = (a, b, c, d) => Math.abs((Math.sin(a * 12.9898 + b * 78.233 + c * 37.719 + d * 4.581) * 43758.5453) % 1)
-  const skyline = shape((i, u, v) => {
-    const m = i % 6, k = Math.floor(u * towers.length), [cx, cz, w, h] = towers[k]
-    if (m === 0) { // vertical edges
-      const c = Math.floor(random() * 4)
-      return [cx + (c & 1 ? w : -w), GY + h * v, cz + (c & 2 ? w : -w), pk(.05, .25 + v * .5)]
+  // Scene 1: a stack of website windows. Twenty-six projects built.
+  const wins = [[-.6, .42, -.55, 1.05, .72], [.55, .55, -.25, 1.05, .72], [-.5, -.46, .05, 1.05, .72], [.6, -.38, .4, 1.05, .72], [0, .02, .85, 1.3, .9]]
+  const windows = shape((i, u, v) => {
+    const m = i % 6, k = Math.floor(u * wins.length), [cx, cy, cz, w, h] = wins[k], hero = k === wins.length - 1
+    const L = cx - w / 2, T = cy + h / 2
+    if (m <= 1) { // frame
+      const s2 = v * 4, q = s2 % 1, side = Math.floor(s2)
+      const px = side === 0 ? L + w * q : side === 2 ? L + w * (1 - q) : side === 1 ? L + w : L
+      const py = side === 1 ? T - h * q : side === 3 ? T - h * (1 - q) : side === 0 ? T : T - h
+      return [px + .003 * gauss(), py + .003 * gauss(), cz + .003 * gauss(), pk(hero ? .4 : .08, (px - L) / w * .5 + k * .1)]
     }
-    if (m === 1) { // floor outlines
-      const f = Math.floor(random() * Math.round(h * 6)) / Math.round(h * 6), s2 = random() * 4, q = s2 % 1, side = Math.floor(s2)
-      const px = side === 0 ? -w + 2 * w * q : side === 2 ? w - 2 * w * q : side === 1 ? w : -w
-      const pz = side === 1 ? -w + 2 * w * q : side === 3 ? w - 2 * w * q : side === 0 ? -w : w
-      return [cx + px, GY + h * f, cz + pz, pk(.08, f * .5)]
+    if (m === 2) return [L + w * v, T - .14 + .003 * gauss(), cz, pk(hero ? .6 : .2, v * .5)]                       // title bar
+    if (m === 3) { const j = Math.floor(u * 7) % 3; return blob(L + .09 + j * .07, T - .07, cz, .014, j === 2 ? .9 : .3, j / 3) } // window dots
+    if (m === 4) { // lines of content
+      const r = Math.floor(random() * 4), len = [.8, .55, .7, .4][r] * w
+      return [L + .1 + (len - .1) * v, T - .3 - r * .12 * (hero ? 1.1 : 1) + .003 * gauss(), cz, pk(hero ? .55 : .15, v * .6 + r * .1)]
     }
-    if (m === 4) { // ground grid
-      const gx = -1.6 + 3.2 * u, gz = -.95 + 1.9 * v, line = random() < .5
-      return line ? [Math.round(gx * 4) / 4, GY, gz, pk(.04, Math.hypot(gx, gz) / 2)] : [gx, GY, Math.round(gz * 4) / 4, pk(.04, Math.hypot(gx, gz) / 2)]
-    }
-    // windows on the faces; about a third are lit, each flickering on its own
-    const cols = Math.max(2, Math.round(w * 9)), rows = Math.max(3, Math.round(h * 7))
-    const c = Math.floor(random() * cols), r = Math.floor(random() * rows), face = Math.floor(random() * 4)
-    const fx = -w + (c + .5) * 2 * w / cols, fy = GY + (r + .5) * h / rows
-    const lit = hash(k, c, r, face) < .38
-    const pos = face === 0 ? [cx + fx, fy, cz - w] : face === 1 ? [cx + fx, fy, cz + w] : face === 2 ? [cx - w, fy, cz + fx] : [cx + w, fy, cz + fx]
-    return [pos[0], pos[1], pos[2], pk(lit ? .75 : .02, hash(r, c, k, face))]
+    const bx = L + .1 + random() * w * .4, by = T - .24 - random() * h * .3                                  // an image block
+    return [bx, by - .22, cz + .004, pk(hero ? .85 : .1, random())]
   })
 
-  // Scene 2: a lead funnel. Five ad accounts pour leads in, the funnel narrows, one saved lead drops out.
-  const fr = (t) => .14 + .86 * Math.pow(1 - t, 1.5)          // funnel radius at t (0 top .. 1 bottom)
-  const fy = (t) => .75 - 1.5 * t
-  const funnel = shape((i, u, v) => {
-    const m = i % 8
-    if (m === 0) { const t = Math.floor(v * 7) / 7, a = u * tau; return [fr(t) * Math.cos(a), fy(t), fr(t) * Math.sin(a), pk(.1, t)] }       // rings
-    if (m === 1) { const a = Math.floor(u * 40) / 40 * tau; return [fr(v) * Math.cos(a), fy(v), fr(v) * Math.sin(a), pk(.05, v * .6)] }       // ribs
-    if (m === 2 || m === 3) { // leads dropping inside the funnel
-      const t = v, a = u * tau, r = fr(t) * Math.sqrt(random()) * .92
-      return [r * Math.cos(a), fy(t), r * Math.sin(a), pk(random() < .3 ? .8 : .12, t * .6 + random() * .1)]
+  // Scene 2: a git graph. Branches split off, commits pile up, branches merge back.
+  const lanes = [[0, 0, -1.4, 1.4], [.58, .1, -.7, .5], [-.58, -.12, -.2, 1.0]]            // y, z, x from, x to
+  const links = [[0, 1, -.95, -.7], [1, 0, .5, .75], [0, 2, -.45, -.2], [2, 0, 1.0, 1.25]]  // from lane, to lane, x from, x to
+  const commitNodes = [].concat(
+    Array.from({ length: 11 }, (_, n) => [-1.3 + n * .26, 0, 0]),
+    Array.from({ length: 4 }, (_, n) => [-.55 + n * .3, .58, .1]),
+    Array.from({ length: 4 }, (_, n) => [-.05 + n * .3, -.58, -.12]))
+  const laneAt = (l, x) => [x, lanes[l][0], lanes[l][1]]
+  const commits = shape((i, u, v) => {
+    const m = i % 7
+    if (m === 0 || m === 1) { // branch lines
+      const l = u < .55 ? 0 : u < .78 ? 1 : 2, x = lanes[l][2] + (lanes[l][3] - lanes[l][2]) * v
+      return [x + .003 * gauss(), lanes[l][0] + .003 * gauss(), lanes[l][1] + .003 * gauss(), pk(.06, (x + 1.4) / 2.8 * .5)]
     }
-    if (m === 4) { // five ad accounts above the rim
-      const k = Math.floor(u * 5), a = k / 5 * tau + .3
-      return blob(1.25 * Math.cos(a), 1.12, 1.25 * Math.sin(a), .1, .55, k / 5)
+    if (m === 2) { // branch and merge curves
+      const k = Math.floor(u * links.length), [a, b, x0, x1] = links[k], sv = v * v * (3 - 2 * v)
+      return [x0 + (x1 - x0) * v, lanes[a][0] + (lanes[b][0] - lanes[a][0]) * sv, lanes[a][1] + (lanes[b][1] - lanes[a][1]) * sv, pk(.1, (x0 + (x1 - x0) * v + 1.4) / 2.8 * .5)]
     }
-    if (m === 5) { // streams from each account into the funnel
-      const k = Math.floor(u * 5), a = k / 5 * tau + .3, t = v, q = 1 - t
-      const x0 = 1.25 * Math.cos(a), z0 = 1.25 * Math.sin(a), x1 = .9 * Math.cos(a), z1 = .9 * Math.sin(a)
-      return [q * q * x0 + 2 * q * t * x0 * .8 + t * t * x1 + .012 * gauss(), q * q * 1.12 + 2 * q * t * 1.12 + t * t * .75 + .012 * gauss(), q * q * z0 + 2 * q * t * z0 * .8 + t * t * z1 + .012 * gauss(), pk(.05, t * .5)]
-    }
-    if (m === 6) { const y = -.75 - v * .35; return [.02 * gauss(), y, .02 * gauss(), pk(.3 + .5 * v, v)] }  // the lead drops out
-    return blob(0, -1.22, 0, .1, 1, .9)                                                                          // saved lead
+    if (m === 3 || m === 4) { const k = Math.floor(u * commitNodes.length), n = commitNodes[k]; return blob(n[0], n[1], n[2], .06, k === 10 ? 1 : .35, k / commitNodes.length * .6) }
+    if (m === 5) { const a = u * tau, r = .1 * Math.sqrt(v) + .09, n = commitNodes[10]; return [n[0] + r * Math.cos(a), n[1] + r * Math.sin(a), n[2] + .01 * gauss(), pk(.9, .7)] }  // HEAD ring
+    const x = -1.4 + 2.8 * u, off = (v - .5) * .5                                                              // faint commit ticks above the main line
+    return [x, .09 + .03 * Math.abs(off), 0, pk(.04, (x + 1.4) / 2.8 * .5)]
   })
 
   // Scene 3: a magnifying glass over a rising line. Search impressions growing.
@@ -163,7 +156,7 @@ export function buildHeroShapes(count) {
     return [r * Math.cos(a), Y0 - .02 - t * 1.05 + shift, r * Math.sin(a), pk(.55 + .45 * (1 - t), t)]
   })
 
-  const shapes = [orb, skyline, funnel, search, agentTools, rocket]
+  const shapes = [orb, windows, commits, search, agentTools, rocket]
   // The position attribute gives Three.js the vertex count and each point its own random seed.
   const jitter = Float32Array.from({ length: count * 3 }, random)
   return { shapes, jitter, random }

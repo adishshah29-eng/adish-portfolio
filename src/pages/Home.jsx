@@ -71,7 +71,7 @@ const Scene = memo(function Scene({ store, onNext }) {
             <span className="intro">Hello, I’m</span>
             <span className="name">{'Adish'.split('').map((c, i) => <span key={i} className="ltr" style={{ animationDelay: (i * 70 + 150) + 'ms' }}>{c}</span>)}</span>
           </div>
-          <canvas id="gl" role="img" aria-label="Results: 40 plus properties listed, 600 plus leads a month, and 1,767 percent growth in Google impressions." />
+          <canvas id="gl" role="img" aria-label="Results: 26 projects built, 519 commits, and 1,767 percent growth in Google impressions." />
           <button type="button" id="orbServices" hidden aria-expanded="false" aria-label="Explore my stack" aria-controls="orbLabels" />
           <span id="orbLabels" aria-hidden="true">
             {orbItems.map((o) => (
@@ -89,33 +89,33 @@ const Scene = memo(function Scene({ store, onNext }) {
 
           <div id="cardTitle">
             <span className="chip"><span className="dot" />Work</span>
-            <h2>Every lead, <span>one pipeline.</span></h2>
+            <h2>From a prompt, <span>to an agent that ships.</span></h2>
           </div>
         </div>
 
         {/* PANELS (scene 2): drawn UI, no stock photos */}
         <div className="panel leads hide-m" data-i="0" data-dx="-140" data-dy="-20" data-depth="1" style={{ left: '12vw', top: '21vh' }}>
-          <h3>Lead pipeline</h3>
-          <div><i />Lead saved on submit</div>
-          <div><i />Bot followed up</div>
-          <div><i />Handed to staff</div>
+          <h3>Agent run</h3>
+          <div><i />Planner wrote the plan</div>
+          <div><i />Code ran in a sandbox</div>
+          <div><i />Critic approved</div>
         </div>
         <div className="panel hook hide-m" data-i="1" data-dx="-120" data-dy="30" data-depth="0.7" style={{ left: '15.5vw', top: '44vh' }}>
-          <h3>Meta webhook</h3>
-          <code><b>POST</b> /leads</code>
-          <code>5 ad accounts</code>
-          <code><u>→ saved to Supabase</u></code>
+          <h3>Tool call</h3>
+          <code><b>POST</b> /analyze</code>
+          <code>4 agents</code>
+          <code><u>→ report ready</u></code>
         </div>
-        <div className="panel pill-btn hide-m" data-i="2" data-dx="-160" data-dy="0" data-depth="1.2" style={{ left: '5vw', top: '40vh' }}>Add ad account <b>+</b></div>
+        <div className="panel pill-btn hide-m" data-i="2" data-dx="-160" data-dy="0" data-depth="1.2" style={{ left: '5vw', top: '40vh' }}>Add dataset <b>+</b></div>
 
-        <div className="panel toolbar hide-m" data-i="3" data-dx="140" data-dy="-30" data-depth="1.1" style={{ left: '63vw', top: '22vh' }}>Webhook<em>⌘W</em> Sync<em>⌘S</em> Report<em>⌘R</em></div>
+        <div className="panel toolbar hide-m" data-i="3" data-dx="140" data-dy="-30" data-depth="1.1" style={{ left: '63vw', top: '22vh' }}>Plan<em>⌘P</em> Run<em>⌘R</em> Review<em>⌘E</em></div>
         <div className="panel channels" data-i="4" data-dx="150" data-dy="10" data-depth="0.8" style={{ left: '70.5vw', top: '30vh' }}>
           <h3>What I ship with</h3>
-          {[['nextjs', 'Next.js', 'Apps, CMS'], ['supabase', 'Supabase', 'Postgres, auth'], ['meta', 'Meta Graph API', 'Leads'], ['whatsapp', 'WhatsApp', 'Bot']].map(([i, n, d]) => (
+          {[['claude', 'Claude', 'Agents'], ['gemini', 'Gemini', 'Vision, tutor'], ['python', 'Python', 'ML, pandas'], ['nextjs', 'Next.js', 'Apps, CMS']].map(([i, n, d]) => (
             <div className="chrow" key={i}><img src={`/assets/icons/${i}.svg`} alt="" /><b>{n}</b><span>{d}</span></div>
           ))}
         </div>
-        <div className="panel toast hide-m" data-i="5" data-dx="130" data-dy="40" data-depth="1.3" style={{ left: '65vw', top: '64vh' }}><i>✓</i>Lead saved, bot followed up</div>
+        <div className="panel toast hide-m" data-i="5" data-dx="130" data-dy="40" data-depth="1.3" style={{ left: '65vw', top: '64vh' }}><i>✓</i>Report ready, 3 charts</div>
         <div className="panel composer" data-i="6" data-dx="0" data-dy="90" data-depth="0.5" style={{ left: '34vw', top: '69vh' }}>
           <div className="typed" id="typed" />
           <div className="bar">

@@ -179,7 +179,7 @@ export function startStage(root, store) {
     const rr = (r) => Math.min(compact ? .163 : r, aspect * .3)
     const poses = [hero,
       compact ? [.5, .36, rr(0)] : [.5, .52, rr(.215)],
-      compact ? [.5, .6, rr(0)] : [.5, .5, rr(.25)],
+      compact ? [.5, .6, rr(0)] : [.5, .5, rr(.205)],
       compact ? [.5, .36, rr(0)] : [.5, .66, rr(.235)],
       service, finish]
     const current = poses[pair].map((value, i) => lerp(value, poses[pair + 1][i], mix))
@@ -201,8 +201,8 @@ export function startStage(root, store) {
     const angle = .8 * Math.sin(time * .25)
     const rotations = [
       [.06 + .04 * Math.sin(time * .33), .2 * Math.sin(time * .25) - .1, -.02],
-      [.2, -.4 + .22 * Math.sin(time * .4), 0],
-      [.14, .3 + .25 * Math.sin(time * .3), 0],
+      [.14, -.34 + .2 * Math.sin(time * .4), 0],
+      [.1, -.2 + .2 * Math.sin(time * .3), 0],
       [.06, -.12 + .12 * Math.sin(time * .35), 0],
       [.2, angle * .68 + acrossGlobe(chapter), -.04],
       [.08, -.2 + .1 * Math.sin(time * .3), -.42],

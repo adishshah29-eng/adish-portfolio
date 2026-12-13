@@ -153,34 +153,21 @@ export function Windows() {
   )
 }
 
-export function Chat() {
-  const cards = [0, 1, 2, 3, 4]
+export function Commits() {
+  const lane = (y, x0, x1) => `M${x0} ${y} H${x1}`
+  const nodes = [...Array.from({ length: 12 }, (_, i) => [40 + i * 40, 190]), ...[0, 1, 2, 3, 4].map((i) => [150 + i * 44, 90]), ...[0, 1, 2, 3, 4].map((i) => [230 + i * 44, 290])]
   return (
-    <svg viewBox="0 0 540 390" role="img" aria-label="Illustration: five ad accounts feed a phone where a bot answers a lead">
-      <g className="k th flow">{cards.map((i) => <path key={i} d={`M92 ${42 + i * 70} C150 ${42 + i * 70} 150 195 210 195`} />)}<path d="M356 195 H448" /></g>
+    <svg viewBox="0 0 540 380" role="img" aria-label="Illustration: a git graph with branches that split and merge">
+      <g className="k th flow"><path d={lane(190, 20, 520)} /><path d={lane(90, 150, 330)} /><path d={lane(290, 230, 410)} />
+        <path d="M110 190 C130 190 130 90 150 90" /><path d="M330 90 C350 90 350 190 370 190" /><path d="M190 190 C210 190 210 290 230 290" /><path d="M410 290 C430 290 430 190 450 190" /></g>
       <g filter="url(#rough)">
-        {cards.map((i) => (
-          <g key={i} transform={`translate(10 ${22 + i * 70})`}>
-            <rect width="82" height="40" rx="5" className="pf k" /><circle cx="16" cy="20" r="8" className={i === 0 ? 'gf k th' : 'kf'} />
-            <path className="k th" d="M32 15 H72 M32 26 H62" />
-          </g>
-        ))}
-        {/* phone */}
-        <rect x="210" y="10" width="146" height="366" rx="24" className="pf k" strokeWidth="2.6" />
-        <rect x="222" y="22" width="122" height="342" rx="16" fill="url(#dotsP)" opacity=".12" />
-        <path className="kf" d="M226 24 H340 Q344 24 344 34 V58 H222 V34 Q222 24 226 24 Z" /><circle cx="240" cy="42" r="8" className="gf" /><path className="kp th" d="M256 38 H300 M256 48 H286" />
-        <g><rect x="230" y="72" width="94" height="34" rx="10" className="pf k" /><path className="k th" d="M240 84 H310 M240 94 H290" />
-          <rect x="248" y="118" width="92" height="40" rx="10" className="kf" /><path className="kp th" d="M258 132 H326 M258 144 H300" />
-          <rect x="230" y="172" width="104" height="34" rx="10" className="pf k" /><path className="k th" d="M240 184 H322 M240 194 H300" />
-          <rect x="236" y="220" width="104" height="44" rx="10" className="gf k" /><path className="k th" d="M246 234 H328 M246 246 H306" />
-        </g>
-        <rect x="230" y="280" width="62" height="30" rx="14" className="pf k" />
-        {/* database drum */}
-        <g transform="translate(448 150)"><ellipse cx="38" cy="14" rx="38" ry="12" className="pf k" /><path className="pf k" d="M0 14 V76 Q0 90 38 90 Q76 90 76 76 V14" /><path className="k th" d="M0 40 Q38 54 76 40 M0 62 Q38 76 76 62" /><path d="M0 14 V76 Q0 90 38 90 Q76 90 76 76 V14 Q38 28 0 14" fill="url(#hatch)" opacity=".35" /><circle cx="60" cy="40" r="3" className="gf" /></g>
+        {nodes.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i === 11 ? 11 : 8} className={i === 11 ? 'gf' : i % 3 === 0 ? 'kf' : 'pf'} strokeWidth="2" />)}
+        <circle cx="480" cy="190" r="19" className="k" strokeWidth="1.6" />
+        <g transform="translate(60 330)"><rect width="168" height="30" rx="6" className="pf k" /><path className="k th" d="M12 15 H100 M112 15 H150" /></g>
       </g>
-      <g className="dots"><circle cx="246" cy="295" r="3.5" className="kf" /><circle cx="261" cy="295" r="3.5" className="kf" /><circle cx="276" cy="295" r="3.5" className="kf" /></g>
-      <text x="486" y="270" textAnchor="middle" className="mono">SAVED</text>
-      <text x="45" y="378" textAnchor="middle" className="mono">5 AD ACCOUNTS</text>
+      <text x="480" y="236" textAnchor="middle" className="mono">HEAD</text>
+      <text x="274" y="60" textAnchor="middle" className="mono">FEATURE BRANCH</text>
+      <text x="320" y="326" textAnchor="middle" className="mono">FIX BRANCH</text>
     </svg>
   )
 }

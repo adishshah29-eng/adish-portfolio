@@ -1,6 +1,6 @@
 export const metrics = [
-  ['40+', 'Properties put online', 'A Next.js and Supabase listings website with an admin CMS for adding and editing listings.'],
-  ['600+', 'Leads handled a month', 'Across 5 Meta ad accounts, saved by a webhook the moment a form is submitted.'],
+  ['26', 'Projects built', 'Picked from 55 GitHub repositories. 19 are live on the web, and each one says what I used and what I did.'],
+  ['519', 'Commits across my projects', '75 of them in the Parmar Properties company repo. Some were written with Claude Code in my sessions, and the project cards say which.'],
   ['+1,767%', 'Google impressions', '859 impressions and 42 clicks in 28 days on parmarproperties.in, with 51 pages indexed (Google Search Console).'],
 ]
 export const WA = 'https://wa.me/919819486535?text=Hi%20Adish%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk.'
@@ -8,12 +8,12 @@ export const CV = '/assets/Adish-Shah-Resume.pdf'
 
 /* Detail cards shown beside each result (side: l or r). */
 export const extras = [
-  [{ side: 'r', title: 'How a listing goes live',
-    steps: [['Fill the admin form', 'Price, area, photos, amenities'], ['Photos upload', 'Resized and stored on Vercel Blob'], ['Published with SEO', 'Page, sitemap entry and structured data']],
-    tags: ['Next.js', 'Supabase', 'Vercel Blob'] }],
-  [{ side: 'l', title: 'What happens to a lead',
-    steps: [['Form submitted', 'On any of 5 Meta ad accounts'], ['Saved in seconds', 'Webhook writes it to Supabase'], ['WhatsApp bot replies', 'Stops on a reply, STOP or 3 ignored messages'], ['Staff take the hot ones', 'Unanswered questions go to a person']],
-    tags: ['Meta Graph API', 'WhatsApp Cloud API', 'Gemini'] }],
+  [{ side: 'r', title: 'What is in the 26',
+    steps: [['AI agents and ML', 'A data analyst agent, health-risk models, a B-roll finder'], ['CRMs and lead bots', 'Meta Ads CRM, LeadOS, a WhatsApp bot'], ['Sites and apps', 'A store, club sites, 3D landing pages']],
+    tags: ['Python', 'Next.js', 'Supabase'] }],
+  [{ side: 'l', title: 'Where the commits are',
+    tiles: [['519', 'my commits'], ['75', 'company repo'], ['26', 'projects'], ['19', 'live sites']],
+    tags: ['Code is open on GitHub'] }],
   [{ side: 'l', title: 'Search Console, 28 days',
     tiles: [['859', 'impressions'], ['42', 'clicks'], ['51', 'pages indexed'], ['28', 'days']],
     tags: ['parmarproperties.in'] },
