@@ -45,7 +45,7 @@ function useScenes(root) {
         node, hero, p: 0, tp: 0, last: -1, vis: true, counters: [...node.querySelectorAll('[data-count]')],
         art: node.querySelector('.art, .rocket'), sheets: [...node.querySelectorAll('.sheet')],
         stage: hero ? q1('.stage3', node) : null, layers: hero ? [...node.querySelectorAll('.L')] : [],
-        name: hero ? q1('.name', node) : null, sun: hero ? q1('.sun', node) : null, hud: hero ? q1('.hud', node) : null, copy: hero ? q1('.copy', node) : null, cap: hero ? q1('.pincap', node) : null, bust: hero ? q1('.bust', node) : null,
+        name: hero ? q1('.name', node) : null, sun: hero ? q1('.sun', node) : null, hud: hero ? q1('.hud', node) : null, copy: hero ? q1('.copy', node) : null, cap: hero ? q1('.pincap', node) : null, pin: hero ? q1('.pin', node) : null, veil: hero ? q1('.veil', node) : null, bust: hero ? q1('.bust', node) : null,
         wl: hero ? [...node.querySelectorAll('.w1,.w2,.w3')] : [], wr: hero ? [...node.querySelectorAll('.w4,.w5,.w6')] : [],
       }
     })
@@ -64,7 +64,7 @@ function useScenes(root) {
       act.forEach((s, i) => {                                                  // then write
         const r = rects[i]
         if (s.hero) {
-          const hp = clamp(-r.top / Math.max(1, r.height - vh)), mx = fine ? (cx / vw) * 2 - 1 : 0, my = fine ? (cy / vh) * 2 - 1 : 0
+          const hp = clamp(-r.top / vh), cp = clamp((-r.top - vh) / vh), mx = fine ? (cx / vw) * 2 - 1 : 0, my = fine ? (cy / vh) * 2 - 1 : 0
           s.stage.style.transform = `perspective(1500px) rotateY(${(mx * 4.5).toFixed(2)}deg) rotateX(${(-my * 3.2).toFixed(2)}deg)`
           s.layers.forEach((l) => { const d = +l.dataset.d, z = +l.dataset.z; l.style.transform = `translate(${(-mx * d).toFixed(1)}px,${(-my * d * .7).toFixed(1)}px) scale(${(1 + z / 1400).toFixed(3)})` })
           s.name.style.translate = `0 ${(-hp * 16).toFixed(2)}vh`; s.name.style.opacity = clamp(1 - hp * 1.1).toFixed(3)
@@ -72,6 +72,7 @@ function useScenes(root) {
           s.copy.style.translate = `0 ${(hp * 8).toFixed(2)}vh`; s.copy.style.opacity = clamp(1 - hp * 2.4).toFixed(3)
           s.cap.style.opacity = clamp((hp - .45) * 3).toFixed(3); s.cap.style.translate = `0 ${((1 - clamp((hp - .45) * 3)) * 3).toFixed(2)}vh`
           s.bust.style.translate = `0 ${(hp * 4).toFixed(2)}vh`; s.bust.style.scale = (1 + hp * .12).toFixed(3)
+          s.pin.style.scale = (1 - cp * .06).toFixed(3); s.veil.style.opacity = (cp * .5).toFixed(3)
           s.wl.forEach((w) => { w.style.translate = `${(-hp * 24).toFixed(2)}vw ${(-hp * 8).toFixed(2)}vh` }); s.wr.forEach((w) => { w.style.translate = `${(hp * 24).toFixed(2)}vw ${(-hp * 8).toFixed(2)}vh` })
           return
         }
@@ -148,10 +149,12 @@ export default function V2() {
           <h1>I build full-stack apps and AI agents. <span>Next.js, Supabase, Python and LLMs.</span></h1>
           <div className="cta"><a className="btn solid" href={WA} target="_blank" rel="noopener">Message me on WhatsApp</a><Link className="btn ghost" to="/projects">All projects</Link></div>
         </div>
+        <div className="veil" aria-hidden="true" />
         <div className="pincap" aria-hidden="true"><span>Prompt in.</span> <span>Agent works.</span> <em className="serif">Shipped.</em></div>
         </div>
       </header>
 
+      <main className="after">
       {/* RESULTS */}
       {PLATES.map((p) => (
         <section className={'plate' + (p.rev ? ' rev' : '')} id={p.id} key={p.id} data-scene="plate">
@@ -222,6 +225,7 @@ export default function V2() {
         <div className="rocket"><Rocket /></div>
       </section>
       <footer>© 2026 Adish Shah · Mumbai · <Link to="/">Back to the dotted version</Link></footer>
+      </main>
     </div>
   )
 }
