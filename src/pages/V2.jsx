@@ -45,7 +45,7 @@ function useScenes(root) {
         node, hero, p: 0, tp: 0, last: -1, vis: true, counters: [...node.querySelectorAll('[data-count]')],
         art: node.querySelector('.art, .rocket'), sheets: [...node.querySelectorAll('.sheet')],
         stage: hero ? q1('.stage3', node) : null, layers: hero ? [...node.querySelectorAll('.L')] : [],
-        name: hero ? q1('.name', node) : null, sun: hero ? q1('.sun', node) : null, hud: hero ? q1('.hud', node) : null, copy: hero ? q1('.copy', node) : null, bust: hero ? q1('.bust', node) : null,
+        name: hero ? q1('.name', node) : null, sun: hero ? q1('.sun', node) : null, hud: hero ? q1('.hud', node) : null, copy: hero ? q1('.copy', node) : null, cap: hero ? q1('.pincap', node) : null, bust: hero ? q1('.bust', node) : null,
         wl: hero ? [...node.querySelectorAll('.w1,.w2,.w3')] : [], wr: hero ? [...node.querySelectorAll('.w4,.w5,.w6')] : [],
       }
     })
@@ -64,14 +64,15 @@ function useScenes(root) {
       act.forEach((s, i) => {                                                  // then write
         const r = rects[i]
         if (s.hero) {
-          const hp = clamp(-r.top / (r.height * .9)), mx = fine ? (cx / vw) * 2 - 1 : 0, my = fine ? (cy / vh) * 2 - 1 : 0
+          const hp = clamp(-r.top / Math.max(1, r.height - vh)), mx = fine ? (cx / vw) * 2 - 1 : 0, my = fine ? (cy / vh) * 2 - 1 : 0
           s.stage.style.transform = `perspective(1500px) rotateY(${(mx * 4.5).toFixed(2)}deg) rotateX(${(-my * 3.2).toFixed(2)}deg)`
           s.layers.forEach((l) => { const d = +l.dataset.d, z = +l.dataset.z; l.style.transform = `translate(${(-mx * d).toFixed(1)}px,${(-my * d * .7).toFixed(1)}px) scale(${(1 + z / 1400).toFixed(3)})` })
-          s.name.style.translate = `0 ${(-hp * 9).toFixed(2)}vh`; s.name.style.opacity = (1 - hp * .7).toFixed(3)
-          s.sun.style.scale = (1 + hp * .3).toFixed(3); s.hud.style.rotate = (hp * 55).toFixed(2) + 'deg'
-          s.copy.style.translate = `0 ${(hp * 5).toFixed(2)}vh`; s.copy.style.opacity = clamp(1 - hp * 1.5).toFixed(3)
-          s.bust.style.translate = `0 ${(hp * 12).toFixed(2)}vh`; s.bust.style.scale = (1 - hp * .06).toFixed(3)
-          s.wl.forEach((w) => { w.style.translate = `${(-hp * 16).toFixed(2)}vw ${(-hp * 5).toFixed(2)}vh` }); s.wr.forEach((w) => { w.style.translate = `${(hp * 16).toFixed(2)}vw ${(-hp * 5).toFixed(2)}vh` })
+          s.name.style.translate = `0 ${(-hp * 16).toFixed(2)}vh`; s.name.style.opacity = clamp(1 - hp * 1.1).toFixed(3)
+          s.sun.style.scale = (1 + hp * .45).toFixed(3); s.hud.style.rotate = (hp * 90).toFixed(2) + 'deg'
+          s.copy.style.translate = `0 ${(hp * 8).toFixed(2)}vh`; s.copy.style.opacity = clamp(1 - hp * 2.4).toFixed(3)
+          s.cap.style.opacity = clamp((hp - .45) * 3).toFixed(3); s.cap.style.translate = `0 ${((1 - clamp((hp - .45) * 3)) * 3).toFixed(2)}vh`
+          s.bust.style.translate = `0 ${(hp * 4).toFixed(2)}vh`; s.bust.style.scale = (1 + hp * .12).toFixed(3)
+          s.wl.forEach((w) => { w.style.translate = `${(-hp * 24).toFixed(2)}vw ${(-hp * 8).toFixed(2)}vh` }); s.wr.forEach((w) => { w.style.translate = `${(hp * 24).toFixed(2)}vw ${(-hp * 8).toFixed(2)}vh` })
           return
         }
         s.tp = clamp((vh * .68 - r.top) / (r.height * .6))
@@ -125,6 +126,7 @@ export default function V2() {
 
       {/* HERO */}
       <header className="hero" id="top" data-scene="hero">
+        <div className="pin">
         <div className="stage3">
           <div className="L" data-d="-28" data-z="-140"><div className="hud" aria-hidden="true"><Hud /></div></div>
           <div className="L" data-d="-18" data-z="-90"><div className="sun" /></div>
@@ -145,6 +147,8 @@ export default function V2() {
           <span className="tagline">Full stack + AI developer · DJSCE, Mumbai</span>
           <h1>I build full-stack apps and AI agents. <span>Next.js, Supabase, Python and LLMs.</span></h1>
           <div className="cta"><a className="btn solid" href={WA} target="_blank" rel="noopener">Message me on WhatsApp</a><Link className="btn ghost" to="/projects">All projects</Link></div>
+        </div>
+        <div className="pincap" aria-hidden="true"><span>Prompt in.</span> <span>Agent works.</span> <em className="serif">Shipped.</em></div>
         </div>
       </header>
 
