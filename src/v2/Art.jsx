@@ -107,6 +107,7 @@ const HOT = [3, 7, 11, 16, 20, 24, 27]
 
 export function Bust() {
   return (
+    <>
     <svg className="bust" viewBox="0 0 520 620" role="img" aria-label="Illustration: a figure in a suit whose head is a robot with a neural network for a brain">
       <defs>
         <clipPath id="headClip"><path d={HEAD} /></clipPath>
@@ -114,11 +115,6 @@ export function Bust() {
         <clipPath id="jClip"><path d={J} /></clipPath>
       </defs>
 
-      {/* wires leaving the head, with pulses */}
-      <g className="k th flow">
-        <path d="M168 150 C100 140 60 96 -50 100" /><path d="M170 176 C110 200 40 176 -70 216" />
-        <path d="M206 64 C196 26 130 6 70 -26" /><path d="M356 118 C424 98 474 64 570 70" />
-      </g>
 
       <g>
         {/* ---- jacket */}
@@ -209,10 +205,17 @@ export function Bust() {
         <circle cx="158" cy="120" r="2.4" className="gf" strokeWidth=".6" /><circle cx="370" cy="222" r="2.4" className="gf" strokeWidth=".6" />
         </g>
       </g>
-      <g className="px head" style={{ '--d': 9 }}>
       <text x="40" y="80" className="mono">NEURAL CORE</text><text x="40" y="94" className="mono sm">4 · 7 · 8 · 7 · 4</text>
       <text x="500" y="256" textAnchor="end" className="mono">VISION + TOOLS</text><text x="500" y="270" textAnchor="end" className="mono sm">REAL-TIME</text>
 
+    </svg>
+    {/* the animated bits live in their own layer so the engraving is not repainted every frame */}
+    <svg className="bust bustfx" viewBox="0 0 520 620" aria-hidden="true" overflow="visible">
+      {/* wires leaving the head, with pulses */}
+      <g className="k th flow">
+        <path d="M168 150 C100 140 60 96 -50 100" /><path d="M170 176 C110 200 40 176 -70 216" />
+        <path d="M206 64 C196 26 130 6 70 -26" /><path d="M356 118 C424 98 474 64 570 70" />
+      </g>
       {/* the brain, firing */}
       <g clipPath="url(#domeClip)">
         <g transform="translate(9 17)">
@@ -220,8 +223,8 @@ export function Bust() {
           {[...L0, ...L1, ...L2].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2.8" className={i % 4 === 0 ? 'gf' : 'pf'} strokeWidth=".6" />)}
         </g>
       </g>
-      </g>
     </svg>
+    </>
   )
 }
 

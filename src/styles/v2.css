@@ -31,20 +31,20 @@ a{color:inherit;text-decoration:none}
 .big.sm2{font-size:11px}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
 .big{font:700 25px var(--disp);letter-spacing:-.04em;fill:var(--ink)}
-.flow{stroke-dasharray:4 7;animation:flow 1.1s linear infinite}
+.flow{stroke-dasharray:4 7;animation:flow 1.2s steps(6) infinite}
 @keyframes flow{to{stroke-dashoffset:-22}}
-.needle{transform-origin:40px 40px;transform-box:view-box;animation:spin 9s linear infinite}
+.needle{transform-origin:40px 40px;transform-box:view-box;animation:spin 9s steps(45) infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .dots circle{animation:blink 1.2s ease-in-out infinite}
 .dots circle:nth-child(2){animation-delay:.2s}.dots circle:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
-.flame{transform-origin:160px 270px;transform-box:view-box;animation:flick .2s ease-in-out infinite alternate}
+.flame{transform-origin:160px 270px;transform-box:view-box;animation:flick .5s steps(2) infinite alternate}
 @keyframes flick{from{transform:scaleY(.86)}to{transform:scaleY(1.08)}}
 svg{overflow:visible}
 
 /* nav */
 #pill{position:fixed;z-index:30;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:14px;
-  background:rgba(244,240,229,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;white-space:nowrap}
+  background:rgba(244,240,229,.96);border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;white-space:nowrap}
 #pill .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--ink)}
 #pill .ico b{display:grid;grid-template-columns:repeat(3,3px);gap:2.5px}
 #pill .ico i{width:3px;height:3px;border-radius:1px;background:var(--paper);display:block}
@@ -59,18 +59,18 @@ svg{overflow:visible}
 
 /* hero */
 .hero{position:relative;min-height:100vh;overflow:hidden}
-.stage3{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(1500px) rotateY(calc(var(--mx,0)*4.5deg)) rotateX(calc(var(--my,0)*-3.2deg))}
-.L{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transform:translate3d(calc(var(--mx,0)*var(--d,0)*-1px),calc(var(--my,0)*var(--d,0)*-.7px),var(--z,0px));animation:lin 1s .1s both}
+.stage3{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.L{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;will-change:transform;animation:lin 1s .1s both}
 @keyframes lin{from{opacity:0}}
 .sun{position:absolute;left:50%;top:58%;width:min(62vh,50vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-44%);
   background:radial-gradient(circle at 36% 30%,#e3bb66,#c79a4a 55%,#ad7f36);
-  box-shadow:0 0 0 1px var(--ink),0 0 0 12px rgba(199,154,74,.16),0 0 0 13px var(--ink),0 0 0 34px transparent,0 0 0 35px rgba(21,20,15,.3),0 0 0 62px transparent,0 0 0 63px rgba(21,20,15,.15);animation:breathe 7s ease-in-out infinite}
+  box-shadow:0 0 0 1px var(--ink),0 0 0 12px rgba(199,154,74,.16),0 0 0 13px var(--ink),0 0 0 34px transparent,0 0 0 35px rgba(21,20,15,.3),0 0 0 62px transparent,0 0 0 63px rgba(21,20,15,.15)}
 .sun::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Ccircle cx='2.5' cy='2.5' r='.9' fill='%2315140f'/%3E%3C/svg%3E");-webkit-mask:radial-gradient(circle at 36% 30%,transparent 30%,#000 100%);mask:radial-gradient(circle at 36% 30%,transparent 30%,#000 100%)}
 @keyframes breathe{50%{transform:translate(-50%,-44%) scale(1.025)}}
 .hero .name{position:absolute;left:0;right:0;top:9vh;text-align:center;z-index:1;pointer-events:none;
   font:700 22vw/.9 var(--disp);letter-spacing:-.045em;color:rgba(244,240,229,.5);-webkit-text-stroke:1.6px var(--ink)}
 .hero .name small{display:block;margin-bottom:.4vw;font:italic 400 clamp(20px,2.6vw,38px)/1 "Instrument Serif",Georgia,serif;letter-spacing:0;color:var(--ink);-webkit-text-stroke:0}
-.hero .bust{position:absolute;left:50%;bottom:-2px;height:77vh;width:auto;transform:translateX(-50%);translate:0 calc(var(--hp,0)*12vh);scale:calc(1 - var(--hp,0)*.06)}
+.hero .bust{position:absolute;left:50%;bottom:-2px;height:77vh;width:auto;transform:translateX(-50%);}
 .w{position:absolute;z-index:2;opacity:.95}.w svg{width:100%;height:auto;display:block}
 .w1{left:5vw;top:15vh;width:10vw;min-width:96px}.w2{left:13vw;top:44vh;width:6vw;min-width:60px}.w3{left:6vw;top:56vh;width:6.4vw;min-width:60px}
 .w4{right:6vw;top:13vh;width:10vw;min-width:96px}.w5{right:8vw;top:42vh;width:8vw;min-width:84px}.w6{right:18vw;top:60vh;width:8vw;min-width:84px}
@@ -156,7 +156,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 }
 
 /* collage scraps: torn paper with a shadow and a strip of tape */
-.w{filter:drop-shadow(2px 4px 0 rgba(21,20,15,.22))}
 .w .sc{position:relative;padding:7px;background:#f6f2e7;clip-path:polygon(0 3%,6% 0,15% 2%,28% 0,44% 2%,60% 0,76% 2%,90% 0,100% 3%,98% 20%,100% 38%,97% 56%,100% 74%,98% 90%,100% 100%,84% 98%,66% 100%,50% 97%,34% 100%,18% 98%,0 100%,2% 78%,0 58%,3% 40%,0 22%)}
 .w .sc::after{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
 .w .tape{position:absolute;z-index:2;top:-5px;left:50%;width:42%;height:13px;transform:translateX(-50%) rotate(-3deg);background:rgba(199,154,74,.55);box-shadow:0 0 0 .5px rgba(21,20,15,.25)}
@@ -166,15 +165,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- depth: the cursor tilts each illustration, layers inside shift against each other ---------- */
 .pg-v2{--p:1;--mx:0;--my:0}
-.px{transform:translate(calc(var(--mx,0)*var(--d,0)*1px),calc(var(--my,0)*var(--d,0)*.7px))}
-.px.head{transform:translate(calc(var(--mx,0)*var(--d,0)*1px),calc(var(--my,0)*var(--d,0)*.7px)) rotate(calc(var(--mx,0)*2.4deg));transform-origin:262px 300px}
-.art,.rocket{transform-style:preserve-3d;transform:perspective(1300px) rotateY(calc(var(--mx,0)*-7deg)) rotateX(calc(var(--my,0)*5deg));translate:0 calc((.5 - var(--p,.5))*50px);will-change:transform}
+.art,.rocket{transform-style:preserve-3d;translate:0 calc((.5 - var(--p,.5))*50px);will-change:transform}
 .art::before,.rocket::before{translate:0 0}
 .art svg,.rocket svg{transform:translateZ(36px)}
 .art::before{transform:translate(-50%,-50%) translateZ(-70px)}.art::after{transform:translate(-50%,-50%) translateZ(-69px)}
 .rocket::before{transform:translate(-50%,-50%) translateZ(-70px)}
 .txt{translate:0 calc((var(--p,.5) - .5)*-26px)}
-.sheet{transform:perspective(1100px) rotateY(calc(var(--mx,0)*-5deg)) rotateX(calc(var(--my,0)*3.5deg));box-shadow:calc(5px - var(--mx,0)*5px) calc(5px - var(--my,0)*5px) 0 var(--ink);transition:box-shadow .2s}
+.sheet{will-change:transform}
 
 /* ---------- scroll story: every .sd element plays in its own slice (--a to --b) of the scene's --p ---------- */
 .sd{--q:clamp(0,calc((var(--p,1) - var(--a,0)) / (var(--b,1) - var(--a,0))),1);transform-box:fill-box;transform-origin:center}
@@ -185,7 +182,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .sd-grow{scale:1 var(--q);transform-origin:50% 100%}
 .sd-draw2 path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--q));opacity:min(1,calc(var(--q)*40))}
 .sd-draw{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--q))}
-.sd-lit{opacity:calc(var(--q)*.38);mix-blend-mode:multiply;pointer-events:none}
+.sd-lit{opacity:calc(var(--q)*.3);pointer-events:none}
 .sd-nod{scale:calc(.92 + var(--q)*.08);rotate:calc((1 - var(--q))*-8deg)}
 .sd-lift{--a:.0;--b:1;translate:0 calc((1 - var(--q))*86px - var(--q)*16px)}
 .sd-flame{scale:1 calc(.25 + var(--q)*.75);transform-origin:50% 0;opacity:clamp(0,calc(var(--q)*4),1)}
@@ -194,11 +191,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .sd-wipe em{opacity:clamp(0,calc((var(--q) - .6)*5),1)}
 
 /* hero scroll-away */
-.hero .name{translate:0 calc(var(--hp,0)*-9vh);opacity:calc(1 - var(--hp,0)*.7)}
-.hero .sun{scale:calc(1 + var(--hp,0)*.3)}
-.hero .hud{rotate:calc(var(--hp,0)*55deg)}
-.hero .copy{translate:0 calc(var(--hp,0)*5vh);opacity:calc(1 - var(--hp,0)*1.5)}
-.w1,.w2,.w3{translate:calc(var(--hp,0)*-16vw) calc(var(--hp,0)*-5vh)}
-.w4,.w5,.w6{translate:calc(var(--hp,0)*16vw) calc(var(--hp,0)*-5vh)}
 @media(max-width:860px){.art,.rocket{transform:none;translate:none}.art::before,.art::after,.rocket::before{transform:translate(-50%,-50%)}.art svg,.rocket svg{transform:none}.txt{translate:none}}
 @media(prefers-reduced-motion:reduce){.stage3,.L,.px,.art,.rocket,.sheet{transform:none!important}.art::before,.art::after,.rocket::before{transform:translate(-50%,-50%)!important}.art svg,.rocket svg{transform:none!important}}
+
+/* nothing animates while it is off screen; the hero fx layer sits exactly over the engraving */
+[data-vis="0"] *{animation-play-state:paused!important}
+.hero .bustfx{pointer-events:none}
+
+/* inside the illustrations the pulses ride the scroll instead of a clock: no always-on repaint */
+.art .flow,.rocket .flow{animation:none;stroke-dashoffset:calc(var(--p,0)*-330)}
+.rocket .flame{animation:none}

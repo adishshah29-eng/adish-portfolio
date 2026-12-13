@@ -29,49 +29,72 @@ function useReveal(root) {
   }, [root])
 }
 
-/* Scroll story + cursor depth. Each [data-scene] gets --p (0 to 1 as it scrolls through), --mx/--my (cursor
-   offset from its centre, -1 to 1, smoothed) and, for the hero, --hp (how far the hero has scrolled away).
-   CSS does the rest: elements read these variables, so nothing here touches individual shapes. */
+/* Scroll story + cursor depth, written to stay on the GPU:
+   - the loop only runs while something is moving, and reads every rect before writing anything (no layout thrash);
+   - cursor tilt and hero parallax are set as transforms directly on a few wrapper elements (composited, no restyle);
+   - the scroll story is one CSS variable (--p) per scene, eased so wheel steps glide instead of jumping. */
 function useScenes(root) {
   useEffect(() => {
     const el = root.current
-    const scenes = [...el.querySelectorAll('[data-scene]')].map((node) => ({ node, hero: node.dataset.scene === 'hero', mx: 0, my: 0, p: -1, vis: true, counters: [...node.querySelectorAll('[data-count]')] }))
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v))
     const fmt = (c, q) => (c.dataset.pre || '') + Math.round(+c.dataset.count * q).toLocaleString('en-US') + (c.dataset.suf || '')
-    if (reduce) { scenes.forEach((s) => { s.node.style.setProperty('--p', 1); s.node.style.setProperty('--hp', 0) }); return }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { scenes.find((s) => s.node === e.target).vis = e.isIntersecting }), { rootMargin: '10% 0px' })
-    scenes.forEach((s) => io.observe(s.node))
-    let tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty, raf = 0, hidden = false
-    const onMove = (e) => { tx = e.clientX; ty = e.clientY }
-    const onVis = () => { hidden = document.hidden }
-    addEventListener('pointermove', onMove, { passive: true }); document.addEventListener('visibilitychange', onVis)
-    const tick = () => {
-      raf = requestAnimationFrame(tick)
-      if (hidden) return
-      cx += (tx - cx) * .08; cy += (ty - cy) * .08
-      const vw = innerWidth, vh = innerHeight
-      for (const s of scenes) {
-        if (!s.vis) continue
-        const r = s.node.getBoundingClientRect()
-        if (s.hero) {
-          const hp = clamp(-r.top / (r.height * .9))
-          s.node.style.setProperty('--hp', hp.toFixed(3))
-          s.node.style.setProperty('--mx', ((cx / vw) * 2 - 1).toFixed(3)); s.node.style.setProperty('--my', ((cy / vh) * 2 - 1).toFixed(3))
-          continue
-        }
-        const p = clamp((vh * .68 - r.top) / (r.height * .6))
-        s.node.style.setProperty('--mx', clamp((cx - (r.left + r.width / 2)) / (vw * .5), -1, 1).toFixed(3))
-        s.node.style.setProperty('--my', clamp((cy - (r.top + r.height / 2)) / (vh * .5), -1, 1).toFixed(3))
-        if (Math.abs(p - s.p) > .0015) {
-          s.p = p; s.node.style.setProperty('--p', p.toFixed(4))
-          const q = clamp((p - .03) / .55)
-          s.counters.forEach((c) => { c.textContent = fmt(c, q) })
-        }
+    const q1 = (n, k = el) => k.querySelector(n)
+    const scenes = [...el.querySelectorAll('[data-scene]')].map((node) => {
+      const hero = node.dataset.scene === 'hero'
+      return {
+        node, hero, p: 0, tp: 0, last: -1, vis: true, counters: [...node.querySelectorAll('[data-count]')],
+        art: node.querySelector('.art, .rocket'), sheets: [...node.querySelectorAll('.sheet')],
+        stage: hero ? q1('.stage3', node) : null, layers: hero ? [...node.querySelectorAll('.L')] : [],
+        name: hero ? q1('.name', node) : null, sun: hero ? q1('.sun', node) : null, hud: hero ? q1('.hud', node) : null, copy: hero ? q1('.copy', node) : null, bust: hero ? q1('.bust', node) : null,
+        wl: hero ? [...node.querySelectorAll('.w1,.w2,.w3')] : [], wr: hero ? [...node.querySelectorAll('.w4,.w5,.w6')] : [],
       }
+    })
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scenes.forEach((s) => s.node.style.setProperty('--p', 1)); return }
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { const s = scenes.find((x) => x.node === e.target); s.vis = e.isIntersecting; e.target.dataset.vis = e.isIntersecting ? '1' : '0' }); kick() }, { rootMargin: '15% 0px' })
+    scenes.forEach((s) => io.observe(s.node))
+    let tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty, raf = 0
+    const fine = matchMedia('(pointer: fine)').matches
+    const frame = () => {
+      raf = 0
+      const vw = innerWidth, vh = innerHeight
+      cx += (tx - cx) * .12; cy += (ty - cy) * .12
+      let busy = Math.abs(tx - cx) > .3 || Math.abs(ty - cy) > .3
+      const act = scenes.filter((s) => s.vis)
+      const rects = act.map((s) => s.node.getBoundingClientRect())            // read everything first
+      act.forEach((s, i) => {                                                  // then write
+        const r = rects[i]
+        if (s.hero) {
+          const hp = clamp(-r.top / (r.height * .9)), mx = fine ? (cx / vw) * 2 - 1 : 0, my = fine ? (cy / vh) * 2 - 1 : 0
+          s.stage.style.transform = `perspective(1500px) rotateY(${(mx * 4.5).toFixed(2)}deg) rotateX(${(-my * 3.2).toFixed(2)}deg)`
+          s.layers.forEach((l) => { const d = +l.dataset.d, z = +l.dataset.z; l.style.transform = `translate3d(${(-mx * d).toFixed(1)}px,${(-my * d * .7).toFixed(1)}px,${z}px)` })
+          s.name.style.translate = `0 ${(-hp * 9).toFixed(2)}vh`; s.name.style.opacity = (1 - hp * .7).toFixed(3)
+          s.sun.style.scale = (1 + hp * .3).toFixed(3); s.hud.style.rotate = (hp * 55).toFixed(2) + 'deg'
+          s.copy.style.translate = `0 ${(hp * 5).toFixed(2)}vh`; s.copy.style.opacity = clamp(1 - hp * 1.5).toFixed(3)
+          s.bust.style.translate = `0 ${(hp * 12).toFixed(2)}vh`; s.bust.style.scale = (1 - hp * .06).toFixed(3)
+          s.wl.forEach((w) => { w.style.translate = `${(-hp * 16).toFixed(2)}vw ${(-hp * 5).toFixed(2)}vh` }); s.wr.forEach((w) => { w.style.translate = `${(hp * 16).toFixed(2)}vw ${(-hp * 5).toFixed(2)}vh` })
+          return
+        }
+        s.tp = clamp((vh * .68 - r.top) / (r.height * .6))
+        s.p += (s.tp - s.p) * .16
+        if (Math.abs(s.tp - s.p) < .001) s.p = s.tp; else busy = true
+        const q = Math.round(s.p * 300) / 300
+        if (q !== s.last) {
+          s.last = q; s.node.style.setProperty('--p', q)
+          const c = clamp((q - .03) / .55); s.counters.forEach((n) => { n.textContent = fmt(n, c) })
+        }
+        if (fine) {
+          const mx = clamp((cx - (r.left + r.width / 2)) / (vw * .5), -1, 1), my = clamp((cy - (r.top + r.height / 2)) / (vh * .5), -1, 1)
+          if (s.art) s.art.style.transform = `perspective(1300px) rotateY(${(-mx * 7).toFixed(2)}deg) rotateX(${(my * 5).toFixed(2)}deg)`
+          s.sheets.forEach((h) => { h.style.transform = `perspective(1100px) rotateY(${(-mx * 5).toFixed(2)}deg) rotateX(${(my * 3.5).toFixed(2)}deg)` })
+        }
+      })
+      if (busy) kick()
     }
-    tick()
-    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener('pointermove', onMove); document.removeEventListener('visibilitychange', onVis) }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame) }
+    const onMove = (e) => { tx = e.clientX; ty = e.clientY; kick() }
+    addEventListener('pointermove', onMove, { passive: true }); addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick)
+    kick()
+    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener('pointermove', onMove); removeEventListener('scroll', kick); removeEventListener('resize', kick) }
   }, [root])
 }
 
@@ -103,16 +126,16 @@ export default function V2() {
       {/* HERO */}
       <header className="hero" id="top" data-scene="hero">
         <div className="stage3">
-          <div className="L" style={{ '--d': -28, '--z': '-140px' }}><div className="hud" aria-hidden="true"><Hud /></div></div>
-          <div className="L" style={{ '--d': -18, '--z': '-90px' }}><div className="sun" /></div>
-          <div className="L" style={{ '--d': -10, '--z': '-50px' }}><div className="name" aria-hidden="true"><small>Hello, I’m</small>Adish</div></div>
-          <div className="L" style={{ '--d': 6, '--z': '30px' }}><Bust /></div>
-          <div className="L" style={{ '--d': 24, '--z': '70px' }}>
+          <div className="L" data-d="-28" data-z="-140"><div className="hud" aria-hidden="true"><Hud /></div></div>
+          <div className="L" data-d="-18" data-z="-90"><div className="sun" /></div>
+          <div className="L" data-d="-10" data-z="-50"><div className="name" aria-hidden="true"><small>Hello, I’m</small>Adish</div></div>
+          <div className="L" data-d="6" data-z="30"><Bust /></div>
+          <div className="L" data-d="24" data-z="70">
             <div className="w w1"><div className="sc"><i className="tape" /><Screen kind="bars" title="DATA" /></div></div>
             <div className="w w2"><div className="sc"><i className="tape" /><Dial /></div></div>
             <div className="w w3"><div className="sc"><i className="tape" /><Chip /></div></div>
           </div>
-          <div className="L" style={{ '--d': 34, '--z': '110px' }}>
+          <div className="L" data-d="34" data-z="110">
             <div className="w w4"><div className="sc"><i className="tape" /><Screen kind="lines" title="AGENT" /></div></div>
             <div className="w w5"><div className="sc"><i className="tape" /><Plug /></div></div>
             <div className="w w6"><div className="sc"><i className="tape" /><Screen kind="warn" title="LEAD" /></div></div>
