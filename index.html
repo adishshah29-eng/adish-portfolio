@@ -479,7 +479,7 @@ const metrics = [
   ['+1,767%', 'Google impressions', '859 impressions and 42 clicks in 28 days on parmarproperties.in, with 51 pages indexed (Google Search Console).']
 ];
 const tau = 2*Math.PI;
-const count = innerWidth < 800 ? 7800 : 22400;
+const count = innerWidth < 800 ? 16000 : 32000;
 let seed = 57;
 function random(){
   seed = (Math.imul(seed,1664525)+1013904223)>>>0;
@@ -495,6 +495,15 @@ function shape(sample){
 }
 
 function gauss(){return (random()+random()+random()-1.5)*.8}
+
+// Each point stores a tint and a phase packed in one number. The phase says how far along its path
+// the point sits, so light packets can travel along the real streams, edges and rings.
+function pk(tint,phase){return Math.round(tint*60)+64*Math.round(clamp(phase,0,1)*1000)}
+function gauss(){return (random()+random()+random()-1.5)*.8}
+function blob(cx,cy,cz,r,tint,phase){
+  const gx=gauss(),gy=gauss(),gz=gauss(),n=Math.hypot(gx,gy,gz)||1,rad=random()<.55?r:r*Math.cbrt(random());
+  return [cx+gx/n*rad,cy+gy/n*rad,cz+gz/n*rad,pk(tint,phase)];
+}
 
 // Hero: a layered neural network. Every node joins every node in the next layer.
 const netLayers=(function(){
@@ -512,16 +521,16 @@ const netNodes=[].concat.apply([],netLayers.map(function(l,L){return l.map(funct
 const netEdges=(function(){
   const edges=[];
   for(let L=0;L<netLayers.length-1;L++)
-    netLayers[L].forEach(function(a){netLayers[L+1].forEach(function(b){edges.push([a,b])})});
+    netLayers[L].forEach(function(a){netLayers[L+1].forEach(function(b){edges.push([a,b,L])})});
   return edges;
 })();
 const orb = shape((i,u,v)=>{
   if(i%4===0){
     const k=Math.floor(u*netNodes.length),n=netNodes[k];
-    return [n[0]+.05*gauss(),n[1]+.05*gauss(),n[2]+.05*gauss(),n[3]===4?1:(k%7===0?.9:.3)];
+    return blob(n[0],n[1],n[2],.06,n[3]===4?1:(k%7===0?.9:.3),n[3]/4);
   }
   const e=netEdges[Math.floor(u*netEdges.length)],A=e[0],B=e[1];
-  return [A[0]+(B[0]-A[0])*v+.004*gauss(),A[1]+(B[1]-A[1])*v+.004*gauss(),A[2]+(B[2]-A[2])*v+.004*gauss(),.05];
+  return [A[0]+(B[0]-A[0])*v+.004*gauss(),A[1]+(B[1]-A[1])*v+.004*gauss(),A[2]+(B[2]-A[2])*v+.004*gauss(),pk(.05,(e[2]+v)/4)];
 });
 
 // Extrude the outlines from both sides, keeping the fine edges visible on tilt.
@@ -543,52 +552,60 @@ function emblem(outline,depth){
     const pool = side?edge:samples;
     const [x,y] = pool[Math.floor(u*pool.length)];
     const z = side ? 2*v-1 : (v<.22?-1:1);
-    return [(x-100+random()-.5)/100,(100-y+random()-.5)/100,z*depth,side?.85:.04];
+    return [(x-100+random()-.5)/100,(100-y+random()-.5)/100,z*depth,pk(side?.85:.04,x/200)];
   });
 }
-// Scene 1: a database. Rings and columns, with one glowing row of records.
+// Scene 1: a database. Plates, columns and one glowing row of records.
 const db = shape((i,u,v)=>{
-  const R=.8,H=.75,m=i%3;
-  if(m===0){const r=Math.floor(v*4),a=u*tau;return [R*Math.cos(a),H-r*.5+.006*gauss(),R*Math.sin(a),r===1?.95:.12]}
-  if(m===1){const a=Math.floor(u*36)/36*tau;return [R*Math.cos(a),H-1.5*v,R*Math.sin(a),.04]}
-  const r=(Math.floor(u*6)+1)/6*R,a=v*tau;
-  return [r*Math.cos(a),H,r*Math.sin(a),.2];
+  const R=.8,H=.75,m=i%4;
+  if(m===0){const r=Math.floor(v*4),a=u*tau;return [R*Math.cos(a),H-r*.5+.006*gauss(),R*Math.sin(a),pk(r===1?.95:.12,u)]}
+  if(m===1){const a=Math.floor(u*48)/48*tau;return [R*Math.cos(a),H-1.5*v,R*Math.sin(a),pk(.05,v)]}
+  if(m===2){ // record dashes on the glowing row
+    const a=Math.floor(u*24)/24*tau+.05*v;return [R*1.02*Math.cos(a),.25+.1*gauss()*.3,R*1.02*Math.sin(a),pk(.9,u)]}
+  const r=(Math.floor(u*7)+1)/7*R,a=v*tau;
+  return [r*Math.cos(a),H,r*Math.sin(a),pk(.2,r/R)];
 });
 
 // Scene 2: five ad accounts stream into one webhook and out to the pipeline.
 const srcY=[-.8,-.4,0,.4,.8];
 const pipe = shape((i,u,v)=>{
   const m=i%8,k=Math.floor(u*5),y0=srcY[k],z0=(k-2)*.1;
-  if(m===0)return [-1+.12*gauss(),y0+.12*gauss(),z0+.12*gauss(),.35];
-  if(m===1)return [.2*gauss(),.2*gauss(),.2*gauss(),1];
-  if(m>=6)return [v*1.05,.03*gauss(),.03*gauss(),.25+.75*sm(v)];
+  if(m===0)return blob(-1,y0,z0,.1,.35,0);
+  if(m===1)return blob(0,0,0,.14,1,.5);
+  if(m>=6)return [v*1.05,.03*gauss(),.03*gauss(),pk(.25+.75*sm(v),.5+.5*v)];
   const t=v,q=1-t;
   const x=-q*q*q-1.35*q*q*t-.9*q*t*t;
   const y=y0*(q*q*q+3*q*q*t+.3*q*t*t);
-  return [x+.02*gauss(),y+.02*gauss(),z0*q+.02*gauss(),.05];
+  return [x+.02*gauss(),y+.02*gauss(),z0*q+.02*gauss(),pk(.05,.5*t)];
 });
 
 // Scene 3: bars that climb, with a trend line over the tops.
 const barH=[.18,.24,.32,.46,.68,1.0,1.45];
 const bars = shape((i,u,v)=>{
-  const m=i%6;
+  const m=i%6,ph=function(x){return (x+1.05)/2.1};
   if(m===0){
     const sv=v*6,k=Math.min(5,Math.floor(sv)),f=sv-k,bx=function(n){return -.9+n*.3};
-    return [bx(k)+(bx(k+1)-bx(k))*f+.015*gauss(),-.6+barH[k]+(barH[k+1]-barH[k])*f+.015*gauss(),.015*gauss(),.9];
+    const x=bx(k)+(bx(k+1)-bx(k))*f;
+    return [x+.015*gauss(),-.6+barH[k]+(barH[k+1]-barH[k])*f+.015*gauss(),.015*gauss(),pk(.9,ph(x))];
   }
-  if(m===1)return [-1.05+2.1*v,-.7,.015*gauss(),.05];
-  const k=Math.floor(u*7),h=barH[k],rows=Math.max(2,Math.round(h*14));
-  return [-.9+k*.3+(random()-.5)*.17,-.7+h*Math.floor(v*rows)/rows,(random()-.5)*.14,k===6?1:k>=4?.35:.1];
+  if(m===1){const x=-1.05+2.1*v;return [x,-.7,.015*gauss(),pk(.05,ph(x))]}
+  const k=Math.floor(u*7),h=barH[k],rows=Math.max(2,Math.round(h*14)),x=-.9+k*.3+(random()-.5)*.17;
+  return [x,-.7+h*Math.floor(v*rows)/rows,(random()-.5)*.14,pk(k===6?1:k>=4?.35:.1,ph(x))];
 });
 
 // Scene 4: the agent loop. Planner, Executor, Critic and Synthesizer around a shared core.
 const loopShape = shape((i,u,v)=>{
   const R=.8,q=Math.PI/2,m=i%10;
-  if(m===0||m===5){const k=Math.floor(u*4),a=k*q;return [R*Math.cos(a)+.13*gauss(),.13*gauss(),R*Math.sin(a)+.13*gauss(),k===3?1:.25]}
-  if(m===1||m===2||m===6||m===7){const a=(Math.floor(u*4)+v)*q;return [R*Math.cos(a)+.02*gauss(),.02*gauss(),R*Math.sin(a)+.02*gauss(),.06]}
-  if(m===3||m===8){const a=Math.floor(u*4)*q;return [R*v*Math.cos(a),.02*gauss(),R*v*Math.sin(a),.12+.2*v]}
-  if(m===4){const a=u*tau;return [1.16*Math.cos(a),.35*Math.cos(a)+.19*Math.sin(a),1.12*Math.sin(a),.99]}
-  return [.15*gauss(),.15*gauss(),.15*gauss(),.7];
+  if(m===0||m===5){const k=Math.floor(u*4),a=k*q;return blob(R*Math.cos(a),0,R*Math.sin(a),.14,k===3?1:.25,k/4)}
+  if(m===1||m===2||m===7){const k=Math.floor(u*4),a=(k+v)*q;return [R*Math.cos(a)+.02*gauss(),.02*gauss(),R*Math.sin(a)+.02*gauss(),pk(.06,(k+v)/4)]}
+  if(m===6){ // arrowheads pointing round the loop
+    const k=Math.floor(u*4),a=(k+.55)*q,side=random()<.5?-1:1,len=.16*v;
+    const tx=-Math.sin(a),tz=Math.cos(a),rx=Math.cos(a),rz=Math.sin(a);
+    return [R*rx+(-tx*.8+side*rx*.6)*len,.02*gauss(),R*rz+(-tz*.8+side*rz*.6)*len,pk(.9,(k+.55)/4)];
+  }
+  if(m===3||m===8){const k=Math.floor(u*4),a=k*q;return [R*v*Math.cos(a),.02*gauss(),R*v*Math.sin(a),pk(.12+.2*v,k/4+v*.2)]}
+  if(m===4){const a=u*tau;return [1.16*Math.cos(a),.35*Math.cos(a)+.19*Math.sin(a),1.12*Math.sin(a),pk(.99,u)]}
+  return blob(0,0,0,.16,.7,0);
 });
 
 // Scene 5: a paper plane. It ships.
@@ -601,11 +618,13 @@ attribute vec4 sourceShape, targetShape;
 
 uniform float progress, time, density, pixelRatio, ripple, spread, scatter;
 varying vec4 color;
+vec2 dec(float w){float ph=floor(w/64.);return vec2((w-ph*64.)/60.,ph/1000.);}
 void main(){
   vec3 jitter=position;
   float t=smoothstep(0.,1.,clamp(progress*1.22-jitter.z*.22,0.,1.));
   float drift=4.*t*(1.-t);
   vec4 point=mix(sourceShape,targetShape,t);
+  vec2 tp=mix(dec(sourceShape.w),dec(targetShape.w),t);
   vec3 p=point.xyz;
   p+=drift*(jitter-.5)*vec3(1.05,.85,1.7);
   p+=normalize(p+vec3(.001))*drift*.38*jitter.y;
@@ -629,14 +648,14 @@ void main(){
     mv.xyz+=opening*density*(halo-local);
   }
   gl_Position=projectionMatrix*mv;
-  float flow=sin((p.x+.35*length(p.xy))*5.5-time*2.2+jitter.z*.5);
-  float pulse=smoothstep(.84,1.,flow);
+  float fp=fract(tp.y*2.-time*.3);
+  float pulse=min(1.,smoothstep(0.,.025,fp)*exp(-fp*9.)*1.5);
   float nearSide=smoothstep(-1.,.95,(modelViewMatrix*vec4(p,0.)).z/density);
   float sparkle=.86+.14*sin(time*1.4+jitter.y*46.);
   float light=.20+.8*nearSide;
   vec3 lavender=mix(vec3(.47,.35,.85),vec3(.88,.83,1.),nearSide);
   vec3 lime=vec3(.87,1.,.22);
-  color=vec4(mix(lavender,lime,clamp(point.w+pulse*.85,0.,1.)),light*sparkle*(.56+.44*jitter.x)*(1.-.52*drift));
+  color=vec4(mix(lavender,lime,clamp(tp.x+pulse*.85,0.,1.)),light*sparkle*(.56+.44*jitter.x)*(1.-.52*drift));
   color.a*=1.-opening*(.26+.58*jitter.y);
   color.a*=1.+pulse*.9;
   gl_PointSize=max(1.,pixelRatio*(.85+.98*nearSide)*(.68+.63*jitter.y)*(1.+pulse*.55)*8./(-mv.z));
@@ -823,7 +842,7 @@ function updateArtwork(scroll,chapter,dt,time){
   // Each pose is [horizontal centre, vertical centre, radius as fraction of viewport height].
   const hero=heroPose();
   const standard=[.5,.44,Math.min(.229,aspect*.355)];
-  const service=[.5,.518,Math.min(.123,aspect*.26)];
+  const service=[.5,.518,Math.min(compact?.17:.123,compact?aspect*.36:aspect*.26)];
   const finish=[.5,.696,Math.min(.136,aspect*.26)];
   const rr=Math.min(compact?.163:.25,aspect*.3);
   const poses=[hero,
@@ -867,7 +886,7 @@ function updateArtwork(scroll,chapter,dt,time){
   uniforms.progress.value=reduce?mix:blend;
   uniforms.time.value=time;
   uniforms.density.value=scale;
-  uniforms.pixelRatio.value=DPR*clamp(radius*Hh/218,.48,1.6);
+  uniforms.pixelRatio.value=DPR*clamp(radius*Hh/218,compact?.85:.48,1.6);
   uniforms.ripple.value=pair===0?1-mix:0;
   uniforms.scatter.value=pair===0?.1*(1-mix*.6):0;
   renderer.render(scene,camera);
