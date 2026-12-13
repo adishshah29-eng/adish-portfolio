@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../App'
-import { P, SHOTS, CATS, OUT } from '../data/projects'
+import { P, SHOTS, CATS, OUT, BEST } from '../data/projects'
 import { WA, CV } from '../data/metrics'
 
-const LABEL = { ai: 'AI and agents', crm: 'CRM and leads', fullstack: 'Full-stack app', web: 'Website', clubs: 'Hackathon / club' }
+const LABEL = { ai: 'AI agent', ml: 'Machine learning', crm: 'CRM and leads', fullstack: 'Full-stack app', web: 'Frontend', clubs: 'Hackathon / club' }
+const BY_ID = Object.fromEntries(P.map((p) => [p.id, p]))
 const fmt = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
 const byRecent = (a, b) => b.date.localeCompare(a.date)
 const LATEST = P.map((p) => p.date).sort().pop()
@@ -104,6 +105,20 @@ export default function Projects() {
           </aside>
         </div>
 
+        <nav className="jump" aria-label="Jump to a category">
+          <span>Best of</span>
+          {BEST.map((b) => <a key={b.id} href={'#' + b.id}>{b.title}</a>)}
+          <a href="#all">All {P.length}</a>
+        </nav>
+
+        {BEST.map((b) => (
+          <section className="best" id={b.id} key={b.id}>
+            <div className="bh"><h2>{b.title}</h2><p>{b.blurb}</p></div>
+            <div className="grid">{b.ids.map((id) => <Card key={id} p={BY_ID[id]} />)}</div>
+          </section>
+        ))}
+
+        <div className="bh all" id="all"><h2>All {P.length} projects</h2><p>Filter by area, or sort by how much of the work is mine.</p></div>
         <div className="bar" role="toolbar" aria-label="Filter projects">
           <div className="grp" id="filters">
             {CATS.map(([id, label]) => (

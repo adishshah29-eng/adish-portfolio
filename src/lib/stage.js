@@ -173,13 +173,14 @@ export function startStage(root, store) {
     const hero = heroPose()
     const standard = [.5, .44, Math.min(.229, aspect * .355)]
     const service = [.5, .518, Math.min(compact ? .17 : .123, compact ? aspect * .36 : aspect * .26)]
-    const finish = [.5, .696, Math.min(.136, aspect * .26)]
-    const rr = Math.min(compact ? .163 : .25, aspect * .3)
+    const finish = compact ? [.5, .78, .12] : [.5, .7, Math.min(.16, aspect * .3)]
     void standard
+    // the three result screens keep the shape in the middle, text on one side and a detail card on the other
+    const rr = (r) => Math.min(compact ? .163 : r, aspect * .3)
     const poses = [hero,
-      compact ? [.5, .36, rr] : [.69, .5, rr],
-      compact ? [.5, .6, rr] : [.31, .5, rr],
-      compact ? [.5, .36, rr] : [.5, .63, Math.min(.25, aspect * .3)],
+      compact ? [.5, .36, rr(0)] : [.5, .52, rr(.215)],
+      compact ? [.5, .6, rr(0)] : [.5, .5, rr(.25)],
+      compact ? [.5, .36, rr(0)] : [.5, .66, rr(.235)],
       service, finish]
     const current = poses[pair].map((value, i) => lerp(value, poses[pair + 1][i], mix))
     if (pair === 4 || (pair === 3 && blend === 1)) {
@@ -187,7 +188,7 @@ export function startStage(root, store) {
       const across = sm(seg(chapter, .71, .80))
       const centreX = compact ? .5 : lerp(.265, .735, across)
       const centreY = compact ? .297 : .50
-      const radius = compact ? Math.min(.16, small * .30) : Math.min(.29, aspect * .175)
+      const radius = compact ? Math.min(.125, small * .24) : Math.min(.29, aspect * .175)
       current[0] = lerp(current[0], centreX, expanded)
       current[1] = lerp(current[1], centreY, expanded)
       current[2] = lerp(current[2], radius, expanded)
@@ -200,11 +201,11 @@ export function startStage(root, store) {
     const angle = .8 * Math.sin(time * .25)
     const rotations = [
       [.06 + .04 * Math.sin(time * .33), .2 * Math.sin(time * .25) - .1, -.02],
-      [.42, -.42 + .2 * Math.sin(time * .4), -.05],
-      [.15, .3 + .25 * Math.sin(time * .3), .05],
-      [.10, -.15, .03],
-      [.72, angle * .68 + acrossGlobe(chapter), -.08],
-      [.09, -.21, .08],
+      [.2, -.4 + .22 * Math.sin(time * .4), 0],
+      [.14, .3 + .25 * Math.sin(time * .3), 0],
+      [.06, -.12 + .12 * Math.sin(time * .35), 0],
+      [.2, angle * .68 + acrossGlobe(chapter), -.04],
+      [.08, -.2 + .1 * Math.sin(time * .3), -.42],
     ]
     const rotation = rotations[pair].map((value, i) => {
       const delta = rotations[pair + 1][i] - value

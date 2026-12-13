@@ -34,7 +34,7 @@ void main(){
   }
   gl_Position=projectionMatrix*mv;
   float fp=fract(tp.y*2.-time*.3);
-  float pulse=min(1.,smoothstep(0.,.025,fp)*exp(-fp*9.)*1.5);
+  float pulse=min(1.,smoothstep(0.,.025,fp)*exp(-fp*9.)*1.5)*step(.01,tp.x);
   float nearSide=smoothstep(-1.,.95,(modelViewMatrix*vec4(p,0.)).z/density);
   float sparkle=.86+.14*sin(time*1.4+jitter.y*46.);
   float light=.20+.8*nearSide;

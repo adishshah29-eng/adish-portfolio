@@ -2,9 +2,8 @@ import { memo, useCallback, useEffect, useRef, useSyncExternalStore } from 'reac
 import { Link } from 'react-router-dom'
 import Clock from '../components/Clock'
 import Timeline from '../components/Timeline'
-import ProjectSwitch from '../components/ProjectSwitch'
 import { startStage } from '../lib/stage'
-import { metrics, WA, CV } from '../data/metrics'
+import { metrics, extras, bestWork, WA, CV } from '../data/metrics'
 
 /* what the stage tells React: which result (-1 intro, 0..2 metrics, 3+ none) is on screen */
 function createStore() {
@@ -34,7 +33,20 @@ function Result({ store, onNext }) {
           {intro ? 'Explore results ↓' : metric === 2 ? 'Explore my work ↓' : 'Next result ↓'}
         </button>
       </div>
+      {has && extras[metric].map((x) => <Extras key={'x' + metric + x.side} x={x} />)}
     </div>
+  )
+}
+
+/* The detail card that fills the other side of each result screen. */
+function Extras({ x }) {
+  return (
+    <aside className={'mp mp-' + x.side + (reduceMotion() ? '' : ' pop')} aria-label={x.title}>
+      <h3>{x.title}</h3>
+      {x.steps && <ol>{x.steps.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ol>}
+      {x.tiles && <div className="tiles">{x.tiles.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>}
+      <div className="tags">{x.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+    </aside>
   )
 }
 
@@ -58,7 +70,7 @@ const Scene = memo(function Scene({ store, onNext }) {
           <div id="glow" />
           <div id="hello" aria-hidden="true">
             <span className="intro">Hello, I’m</span>
-            <span className="name"><span className="first">ADISH</span><span className="last">SHAH</span></span>
+            <span className="name">{'ADISH'.split('').map((c, i) => <span key={i} className="ltr" style={{ animationDelay: (i * 70 + 150) + 'ms' }}>{c}</span>)}<i className="dotmark" /></span>
           </div>
           <canvas id="gl" role="img" aria-label="Results: 40 plus properties listed, 600 plus leads a month, and 1,767 percent growth in Google impressions." />
           <button type="button" id="orbServices" hidden aria-expanded="false" aria-label="Explore my stack" aria-controls="orbLabels" />
@@ -120,19 +132,21 @@ const Scene = memo(function Scene({ store, onNext }) {
         <section className="col" id="col3" aria-label="Projects">
           <div className="chips" data-i="0"><span className="chip"><span className="dot" />Projects</span><span className="chip ghost">Built, tested, shipped</span></div>
           <h2 data-i="1">I build AI agents <span>and the apps around them.</span></h2>
-          <p className="body" data-i="2">Multi-agent systems and lead pipelines with tests, guardrails and a human in the loop. <Link className="more" to="/projects">See all 26 projects →</Link></p>
-          <div className="keys" data-i="3"><span className="chip">Agents</span><span className="chip">CRM</span><span className="chip">Hackathon</span></div>
-          <ProjectSwitch />
-          <div className="card" data-i="5"><h3>Built with</h3><div className="tools">
-            {[['python', 'Python'], ['nextjs', 'Next.js'], ['supabase', 'Supabase'], ['claude', 'Claude'], ['gemini', 'Gemini']].map(([i, n]) => <img key={i} src={`/assets/icons/${i}.svg`} alt={n} />)}
-          </div></div>
+          <p className="body" data-i="2">A few of the projects I am proudest of, one from each area. Every one has tests, guardrails or real users behind it.</p>
+          <div className="card best" data-i="3">
+            <h3>Best work</h3>
+            <ul>{bestWork.map((b, i) => (
+              <li key={b.name} className={i > 2 ? 'hide-m' : undefined}><i>{b.tag}</i><div><b>{b.name}</b><span>{b.line}</span></div></li>
+            ))}</ul>
+          </div>
+          <Link className="bigbtn" data-i="4" to="/projects"><span>See all 26 projects</span><b>→</b></Link>
         </section>
 
         {/* COLUMN 4: experience (globe on the right) */}
         <section className="col" id="col4" aria-label="Experience">
           <div className="chips" data-i="0"><span className="chip"><span className="dot" />Experience</span><span className="chip ghost">2024 to now</span></div>
-          <h2 data-i="1">From the classroom. <span>To production.</span></h2>
-          <p className="body" data-i="2">B.Tech student in AI and ML, shipping a CRM, listings site and automations for a Mumbai real estate firm, and a feature for a US startup.</p>
+          <h2 data-i="1">Real clients. <span>Real results.</span></h2>
+          <p className="body" data-i="2">While I study AI and ML, I build what a Mumbai real estate firm runs on every day: its listings site, CRM and lead automations. Plus a feature for a US startup.</p>
           <div className="keys" data-i="3"><span className="chip">Build<em>⌘1</em></span><span className="chip">Test<em>⌘2</em></span><span className="chip">Ship<em>⌘3</em></span></div>
           <div className="card" data-i="4">
             <h3>Timeline <span className="chip ghost">2024 to now</span></h3>
@@ -188,7 +202,7 @@ export default function Home() {
         <span className="live">Mumbai, India</span>
         <nav aria-label="Sections">
           <button type="button" onClick={go(0.34)}>Work</button>
-          <button type="button" onClick={go(0.63)}>Projects</button>
+          <Link className="navlink" to="/projects">Projects</Link>
           <button type="button" onClick={go(0.85)}>Experience</button>
         </nav>
         <a className="btn cv" href={CV} download>Download CV</a>

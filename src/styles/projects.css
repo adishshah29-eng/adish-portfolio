@@ -133,3 +133,17 @@ footer{margin:60px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);colo
 footer a{text-decoration:underline;text-underline-offset:2px}
 .empty{color:var(--muted);padding:30px 0}
 @media(prefers-reduced-motion:reduce){.rank i{animation:none}.card{transition:none}}
+
+/* best of, by category */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:34px}
+.jump span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-right:4px}
+.jump a{height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;font-weight:500;color:#e6e6ea}
+.jump a:hover{background:var(--accent);color:var(--accent-ink)}
+.best{margin-top:44px;scroll-margin-top:80px}
+.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:14px}
+.bh h2{font:600 clamp(26px,3vw,38px)/1.05 var(--display);letter-spacing:-.04em}
+.bh p{color:var(--muted);font-size:14px;max-width:60ch}
+.bh.all{margin-top:64px;scroll-margin-top:80px}
+.best .grid{margin-top:0}
+.best .grid{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+@media(max-width:520px){.best .grid{grid-template-columns:1fr}}

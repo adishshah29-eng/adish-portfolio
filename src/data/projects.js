@@ -21,11 +21,11 @@ export const P=[
    what:'A visual physics (and chemistry) learning app with an AI tutor and a paid plan.',
    did:['Built the Gemini AI tutor and fixed its CORS, key and model issues','Added a freemium subscription with Razorpay, and pro access for admins','Made it an installable PWA with offline caching; built the admin portal'],
    stack:['React','Vite','TypeScript','Supabase','Gemini API','Razorpay','Radix UI','PWA'],live:'https://physics-visual-learning.vercel.app',repo:GH+'physics-visual-learning'},
-  {id:'auto',flow:['CSV', 'Planner', 'Executor', 'Critic', 'Summary'],name:'Autonomous Data Analysis Agent',cat:['ai'],date:'2026-09-20',mine:0,ai:19,total:19,hot:true,role:'Solo, built with Claude Code',
+  {id:'auto',flow:['CSV', 'Planner', 'Executor', 'Critic', 'Summary'],name:'Autonomous Data Analysis Agent',cat:['ai','ml'],date:'2026-09-20',mine:0,ai:19,total:19,hot:true,role:'Solo, built with Claude Code',
    what:'Upload any CSV and four agents (Planner, Executor, Critic, Synthesizer) write and run real pandas and Plotly code to clean it, chart it and summarise it.',
    did:['Designed the four-agent pipeline with a human review gate before any code runs','Sandboxed code execution with timeouts and a cost cap; an MCP server; follow-up questions','A significance gate and a deterministic Critic, verified on 3 datasets with 38 tests, run tracing and CI'],
    stack:['Python','pandas','Plotly','Streamlit','Claude API','Gemini API','MCP','pytest'],repo:GH+'auto-analyst'},
-  {id:'aaro',flow:['Checkup data', '4 ML models', 'Risk index'],name:'AarogyaDrishti AI',cat:['ai'],date:'2026-12-11',mine:13,ai:18,total:36,role:'Lead, team of 2',
+  {id:'aaro',flow:['Checkup data', '4 ML models', 'Risk index'],name:'AarogyaDrishti AI',cat:['ml','ai'],date:'2026-12-11',mine:13,ai:18,total:36,role:'Lead, team of 2',
    what:'A clinical screening tool that chains several ML models into one Comorbidity Risk Index from routine checkup data.',
    did:['Tuned the models and rebuilt hypertension on NHANES data, with regression tests','Added SHAP-guided interaction features and BUN and triglyceride inputs to all models','Added a lab-report upload that pre-fills the wizard, plus full system documentation'],
    stack:['Python','scikit-learn','XGBoost','Optuna','SHAP','imbalanced-learn','Streamlit','Gemini'],repo:GH+'Aarogyadrishti-AI'},
@@ -57,7 +57,7 @@ export const P=[
    what:'A landing page for an interior designer.',
    did:['Built an ink-reveal hero that works with touch and scrolls properly on phones','Added an India map of projects and tuned type for mobile'],
    stack:['Next.js','Framer Motion','Lenis','SVG maps'],live:'https://interior-designer-two-omega.vercel.app',repo:GH+'interior-designer'},
-  {id:'epoch',flow:['Video', 'Key lines', 'Licensed B-roll', 'Vision check'],name:'Epoch: B-roll that fits what you say',cat:['ai','clubs'],date:'2026-10-03',mine:7,ai:0,total:7,role:'Hackathon team, I kept the repo',
+  {id:'epoch',flow:['Video', 'Key lines', 'Licensed B-roll', 'Vision check'],name:'Epoch: B-roll that fits what you say',cat:['ai','ml','clubs'],date:'2026-10-03',mine:7,ai:0,total:7,role:'Hackathon team, I kept the repo',
    what:'Drop in a talking-head video: it transcribes it, picks the lines that carry the message, finds licensed footage and has a vision model check the pictures fit. 5th of 20 teams at EPOCH 1.0.',
    did:['Built the pipeline in phases, then the editor and a second editor version','Added a Gemini LLM judge for the footage','Rewrote the README and fixed dependencies'],
    stack:['Python','FastAPI','faster-whisper','sentence-transformers','PyTorch','OpenCV','RapidOCR','Gemini'],repo:GH+'Broll-retrival-team-not-git'},
@@ -111,7 +111,7 @@ export const P=[
    stack:['HTML','CSS','JavaScript','3D'],live:'https://theleadcompany.vercel.app',repo:GH+'theleadcompany'}
 ];
 export const SHOTS=['astra', 'djscodeai', 'gautam', 'grece', 'interior', 'lead', 'leados', 'lookin', 'metaleads', 'native', 'neuron', 'nidar', 'parmar', 'patrika', 'pawred', 'physics', 'tech'];
-export const CATS=[['all','All'],['ai','AI and agents'],['crm','CRM and leads'],['fullstack','Full-stack apps'],['web','Websites'],['clubs','Hackathons and clubs']];
+export const CATS=[['all','All'],['ai','AI agents'],['ml','Machine learning'],['web','Frontend'],['fullstack','Full-stack'],['crm','CRM and leads'],['clubs','Hackathons and clubs']];
 export const OUT=[
   ['Parmar-Properties, find-flats-mumbai','Merged into Parmar Properties platform'],
   ['codeverse2, codeverse2.0, Codeverse_Merge, Codeverse-new-full','Copies of CodeVerse 2.0, merged into one card'],
@@ -125,3 +125,11 @@ export const OUT=[
   ['elle-capital, sutar, Kobrokr, bevrage-demo, ARUYA-Tech, aura-build-clone-templates, tpc-dashboard','Single-commit uploads, templates or demos'],
   ['4 private repositories','Not public, so not listed']
 ];
+
+/* Best picks per area, shown first on the page. Ids refer to P above. */
+export const BEST = [
+  { id: 'agents', title: 'AI agents', blurb: 'Systems that plan, call tools and act, with guardrails and a human in the loop.', ids: ['auto', 'leados', 'pharma', 'ide'] },
+  { id: 'ml', title: 'Machine learning', blurb: 'Models trained, tuned and chained into something a person can use.', ids: ['aaro', 'epoch'] },
+  { id: 'frontend', title: 'Frontend', blurb: 'Scroll stories, 3D and motion that stay fast on a phone.', ids: ['astra', 'djscodeai', 'neuron', 'grece'] },
+  { id: 'fullstack', title: 'Full-stack and CRM', blurb: 'Products with auth, payments, databases and real users.', ids: ['lookin', 'crm', 'metaleads', 'physics'] },
+]
