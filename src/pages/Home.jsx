@@ -87,6 +87,9 @@ const Scene = memo(function Scene({ store, onNext }) {
             <h1>I build full-stack apps and AI agents. <span>Next.js, Supabase, Python and LLMs.</span></h1>
           </div>
 
+          <div id="heroStats" aria-hidden="true">
+            {[['26', 'projects'], ['519', 'commits'], ['19', 'live sites']].map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}
+          </div>
           <div id="cardTitle">
             <span className="chip"><span className="dot" />Work</span>
             <h2>From a prompt, <span>to an agent that ships.</span></h2>

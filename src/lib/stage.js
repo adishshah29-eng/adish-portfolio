@@ -23,7 +23,7 @@ export function startStage(root, store) {
   const canvas = $('#gl'), result = $('#result')
   const orbButton = $('#orbServices'), orbLabels = $('#orbLabels')
   const frame = $('#frame'), glow = $('#glow'), hello = $('#hello'), s1 = $('#s1')
-  const cardTitle = $('#cardTitle'), pill = $('#pill')
+  const cardTitle = $('#cardTitle'), pill = $('#pill'), heroStats = $('#heroStats')
   const panels = $$('.panel'), col3 = $('#col3'), col4 = $('#col4'), close = $('#close'), foot = $('#foot'), typed = $('#typed')
   const col3i = $$('[data-i]', col3), col4i = $$('[data-i]', col4)
 
@@ -118,7 +118,7 @@ export function startStage(root, store) {
   }
   const heroPose = () => {
     const aspect = W / Hh
-    return [.5, W <= 800 ? .585 : .6, Math.min(aspect * .375, W <= 800 ? .125 : .3)]
+    return [.5, W <= 800 ? .52 : .54, Math.min(aspect * .375, W <= 800 ? .15 : .34)]
   }
   function updateServices(scroll, dt, time) {
     if (!roamers[0].placed) { roamPlace(); roamStep(0, 0) }
@@ -172,23 +172,23 @@ export function startStage(root, store) {
     // Each pose is [horizontal centre, vertical centre, radius as fraction of viewport height].
     const hero = heroPose()
     const standard = [.5, .44, Math.min(.229, aspect * .355)]
-    const service = [.5, .518, Math.min(compact ? .13 : .15, compact ? aspect * .36 : aspect * .26)]
-    const finish = compact ? [.5, .78, .12] : [.5, .7, Math.min(.16, aspect * .3)]
+    const service = [.5, .53, Math.min(compact ? .12 : .19, compact ? aspect * .36 : aspect * .26)]
+    const finish = compact ? [.5, .78, .12] : [.5, .72, Math.min(.2, aspect * .3)]
     void standard
     // the three result screens keep the shape in the middle, text on one side and a detail card on the other
-    const rr = (r) => Math.min(compact ? .163 : r, aspect * .3)
+    const rr = (r, c) => Math.min(compact ? c : r, aspect * .3)
     const poses = [hero,
-      compact ? [.5, .36, rr(0)] : [.5, .52, rr(.215)],
-      compact ? [.5, .6, rr(0)] : [.5, .5, rr(.205)],
-      compact ? [.5, .36, rr(0)] : [.5, .66, rr(.235)],
+      compact ? [.5, .34, rr(0, .19)] : [.5, .54, rr(.27, 0)],
+      compact ? [.5, .6, rr(0, .15)] : [.5, .54, rr(.25, 0)],
+      compact ? [.5, .36, rr(0, .19)] : [.5, .68, rr(.27, 0)],
       service, finish]
     const current = poses[pair].map((value, i) => lerp(value, poses[pair + 1][i], mix))
     if (pair === 4 || (pair === 3 && blend === 1)) {
       const expanded = sm(seg(chapter, .452, .574)) * (1 - sm(seg(chapter, .914, .967)))
       const across = sm(seg(chapter, .71, .80))
       const centreX = compact ? .5 : lerp(.265, .735, across)
-      const centreY = compact ? .297 : .50
-      const radius = compact ? Math.min(.105, small * .2) : Math.min(.25, aspect * .15)
+      const centreY = compact ? .31 : .50
+      const radius = compact ? Math.min(.14, small * .27) : Math.min(.3, aspect * .17)
       current[0] = lerp(current[0], centreX, expanded)
       current[1] = lerp(current[1], centreY, expanded)
       current[2] = lerp(current[2], radius, expanded)
@@ -330,6 +330,7 @@ export function startStage(root, store) {
     const hOut = reduce ? Number(scrollProgress >= .051) : sm(seg(scrollProgress, .018, .069))
     const heroO = 1 - hOut
     hello.style.opacity = heroO; hello.style.filter = 'blur(' + (hOut * 14) + 'px)'
+    heroStats.style.opacity = heroO; heroStats.style.visibility = heroO > .01 ? 'visible' : 'hidden'
     s1.style.opacity = heroO; s1.style.filter = 'blur(' + (hOut * 10) + 'px)'; s1.style.visibility = heroO > .01 ? 'visible' : 'hidden'
     const ct = sm(seg(p, .235, .272)) * (1 - sm(seg(p, .425, .45)))
     cardTitle.style.opacity = ct

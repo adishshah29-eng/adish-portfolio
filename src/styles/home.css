@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #frame{position:absolute;inset:0;background:var(--dark);will-change:clip-path}
 #glow{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(60% 45% at 50% 108%,rgba(216,240,90,.42),rgba(216,240,90,0) 70%)}
-#hello{position:absolute;left:0;right:0;top:60vh;transform:translateY(-50%);padding:0 3.2vw;pointer-events:none;text-align:center}
+#hello{position:absolute;left:0;right:0;top:54vh;transform:translateY(-50%);padding:0 3.2vw;pointer-events:none;text-align:center}
 #hello .intro{display:block;margin:0 0 6px;color:#9a9aa4;font:500 11px/1 "Space Grotesk",var(--font);letter-spacing:.28em;text-transform:uppercase}
 #hello .name{display:flex;justify-content:center;align-items:flex-end;gap:.4vw;white-space:nowrap;font-family:"Space Grotesk","Arial Black",var(--font);font-weight:700}
 #hello .ltr{display:inline-block;font-size:15vw;line-height:.9;opacity:.8;letter-spacing:-.01em;color:transparent;
@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   -webkit-background-clip:text;background-clip:text;animation:rise .9s cubic-bezier(.2,.9,.2,1) both,sheen 7s ease-in-out infinite}
 @keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(10px)}}
 @keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-@media(max-width:800px){#hello{padding:0 4vw;top:58.5vh}#hello .intro{font-size:9px;margin-bottom:10px;letter-spacing:.22em}#hello .ltr{font-size:27vw}}
+@media(max-width:800px){#hello{padding:0 4vw;top:52vh}#hello .intro{font-size:9px;margin-bottom:10px;letter-spacing:.22em}#hello .ltr{font-size:27vw}}
 @media(prefers-reduced-motion:reduce){#hello .ltr{animation:none}}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 
@@ -305,3 +305,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #result[data-m="2"] .mp-r{right:6vw}
 @media(min-width:801px){#result[data-m="0"] #metric,#result[data-m="1"] #metric{width:min(27vw,380px)}#result[data-m="2"] #metric{top:9%}}
 @media(max-width:800px){#result .mp{display:none}}
+
+/* fill the empty areas */
+#heroStats{position:absolute;right:3.2vw;bottom:5.5vh;display:flex;gap:34px;pointer-events:none}
+#heroStats div{display:flex;flex-direction:column;align-items:flex-start;padding-left:14px;border-left:1px solid var(--panel-line)}
+#heroStats b{font:600 clamp(28px,3vw,44px)/1 "Space Grotesk",var(--font);letter-spacing:-.05em;color:#f2f2f2}
+#heroStats span{margin-top:6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:800px){#heroStats{display:none}}
+@media(min-width:801px){
+  #result strong{font-size:clamp(44px,min(9vw,12vh),132px)}
+  #result p{font-size:clamp(13px,1.2vw,16px);max-width:34ch}
+  #result[data-m="0"] #metric,#result[data-m="1"] #metric{top:35%}
+  #result[data-m="0"] .mp,#result[data-m="1"] .mp{top:32%}
+  #result[data-m="2"] .mp{top:46%}
+  #result .mp{width:min(25vw,360px);padding:20px 22px}
+  #result[data-m="2"] .mp{width:min(23vw,330px)}
+  #result .mp h3{font-size:12px;margin-bottom:14px}
+  #result .mp li b{font-size:14.5px}
+  #result .mp li span{font-size:12.5px}
+  #result .mp ol{gap:15px}
+  #result .mp .tiles b{font-size:32px}
+  #result .mp .tags .chip{height:24px;font-size:11.5px}
+}
