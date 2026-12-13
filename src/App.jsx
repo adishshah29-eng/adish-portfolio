@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 const Home = lazy(() => import('./pages/Home'))
 const Projects = lazy(() => import('./pages/Projects'))
 const Shapes = lazy(() => import('./pages/Shapes'))
+const V2 = lazy(() => import('./pages/V2'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/shapes" element={<Shapes />} />
+        <Route path="/v2" element={<V2 />} />
         {/* the old static page addresses keep working */}
         <Route path="/index.html" element={<Navigate to="/" replace />} />
         <Route path="/projects.html" element={<Navigate to="/projects" replace />} />

@@ -6,6 +6,7 @@ import './styles/base.css'
 import './styles/home.css'
 import './styles/projects.css'
 import './styles/shapes.css'
+import './styles/v2.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
