@@ -496,30 +496,31 @@ function shape(sample){
 
 function gauss(){return (random()+random()+random()-1.5)*.8}
 
-// Hero: a neural network. Nodes sit on a sphere and join their three nearest neighbours.
-const netNodes=(function(){
-  const n=72,out=[],ga=Math.PI*(3-Math.sqrt(5));
-  for(let k=0;k<n;k++){
-    const y=1-2*(k+.5)/n,r=Math.sqrt(1-y*y),a=k*ga,d=.78+.22*random();
-    out.push([r*Math.cos(a)*d,y*d,r*Math.sin(a)*d]);
-  }
-  return out;
+// Hero: a layered neural network. Every node joins every node in the next layer.
+const netLayers=(function(){
+  const sizes=[4,7,8,7,4],xs=[-1.05,-.52,0,.52,1.05];
+  return sizes.map(function(n,L){
+    const layer=[];
+    for(let k=0;k<n;k++){
+      const t=(k+.5)/n;
+      layer.push([xs[L],(t-.5)*(n>5?1.45:1.1),Math.sin(k*2.4+L*1.3)*.34]);
+    }
+    return layer;
+  });
 })();
+const netNodes=[].concat.apply([],netLayers.map(function(l,L){return l.map(function(n){return n.concat(L)})}));
 const netEdges=(function(){
   const edges=[];
-  netNodes.forEach(function(a,i){
-    netNodes.map(function(b,j){return [j,(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2]})
-      .filter(function(x){return x[0]!==i}).sort(function(p,q){return p[1]-q[1]}).slice(0,3)
-      .forEach(function(x){edges.push([i,x[0]])});
-  });
+  for(let L=0;L<netLayers.length-1;L++)
+    netLayers[L].forEach(function(a){netLayers[L+1].forEach(function(b){edges.push([a,b])})});
   return edges;
 })();
 const orb = shape((i,u,v)=>{
-  if(i%5===0){
+  if(i%4===0){
     const k=Math.floor(u*netNodes.length),n=netNodes[k];
-    return [n[0]+.035*gauss(),n[1]+.035*gauss(),n[2]+.035*gauss(),k%4===0?1:.3];
+    return [n[0]+.05*gauss(),n[1]+.05*gauss(),n[2]+.05*gauss(),n[3]===4?1:(k%7===0?.9:.3)];
   }
-  const e=netEdges[Math.floor(u*netEdges.length)],A=netNodes[e[0]],B=netNodes[e[1]];
+  const e=netEdges[Math.floor(u*netEdges.length)],A=e[0],B=e[1];
   return [A[0]+(B[0]-A[0])*v+.004*gauss(),A[1]+(B[1]-A[1])*v+.004*gauss(),A[2]+(B[2]-A[2])*v+.004*gauss(),.05];
 });
 
@@ -848,7 +849,7 @@ function updateArtwork(scroll,chapter,dt,time){
   points.scale.setScalar(scale);
   const angle=.8*Math.sin(time*.25);
   const rotations=[
-    [.19+.07*Math.sin(time*.33),angle,-.35],
+    [.06+.04*Math.sin(time*.33),.2*Math.sin(time*.25)-.1,-.02],
     [.42,-.42+.2*Math.sin(time*.4),-.05],
     [.15,.3+.25*Math.sin(time*.3),.05],
     [.10,-.15,.03],
@@ -868,7 +869,7 @@ function updateArtwork(scroll,chapter,dt,time){
   uniforms.density.value=scale;
   uniforms.pixelRatio.value=DPR*clamp(radius*Hh/218,.48,1.6);
   uniforms.ripple.value=pair===0?1-mix:0;
-  uniforms.scatter.value=pair===0?.3*(1-mix*.6):0;
+  uniforms.scatter.value=pair===0?.1*(1-mix*.6):0;
   renderer.render(scene,camera);
 }
 function acrossGlobe(chapter){
