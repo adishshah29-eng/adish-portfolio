@@ -1,6 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
-import Clock from '../components/Clock'
 import Timeline from '../components/Timeline'
 import { startStage } from '../lib/stage'
 import { metrics, extras, bestWork, WA, CV } from '../data/metrics'
@@ -70,7 +69,7 @@ const Scene = memo(function Scene({ store, onNext }) {
           <div id="glow" />
           <div id="hello" aria-hidden="true">
             <span className="intro">Hello, I’m</span>
-            <span className="name">{'ADISH'.split('').map((c, i) => <span key={i} className="ltr" style={{ animationDelay: (i * 70 + 150) + 'ms' }}>{c}</span>)}<i className="dotmark" /></span>
+            <span className="name">{'Adish'.split('').map((c, i) => <span key={i} className="ltr" style={{ animationDelay: (i * 70 + 150) + 'ms' }}>{c}</span>)}</span>
           </div>
           <canvas id="gl" role="img" aria-label="Results: 40 plus properties listed, 600 plus leads a month, and 1,767 percent growth in Google impressions." />
           <button type="button" id="orbServices" hidden aria-expanded="false" aria-label="Explore my stack" aria-controls="orbLabels" />
@@ -88,7 +87,6 @@ const Scene = memo(function Scene({ store, onNext }) {
             <h1>I build full-stack apps and AI agents. <span>Next.js, Supabase, Python and LLMs.</span></h1>
           </div>
 
-          <div id="hint" aria-hidden="true">Scroll</div>
           <div id="cardTitle">
             <span className="chip"><span className="dot" />Work</span>
             <h2>Every lead, <span>one pipeline.</span></h2>
@@ -198,7 +196,6 @@ export default function Home() {
     <div className="pg-home" ref={root}>
       <nav id="pill" aria-label="Main">
         <div className="ico" aria-hidden="true"><b>{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</b></div>
-        <Clock />
         <span className="live">Mumbai, India</span>
         <nav aria-label="Sections">
           <button type="button" onClick={go(0.34)}>Work</button>

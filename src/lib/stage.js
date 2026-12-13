@@ -22,7 +22,7 @@ export function startStage(root, store) {
   /* ---- elements (all rendered by React) ---- */
   const canvas = $('#gl'), result = $('#result')
   const orbButton = $('#orbServices'), orbLabels = $('#orbLabels')
-  const hint = $('#hint'), frame = $('#frame'), glow = $('#glow'), hello = $('#hello'), s1 = $('#s1')
+  const frame = $('#frame'), glow = $('#glow'), hello = $('#hello'), s1 = $('#s1')
   const cardTitle = $('#cardTitle'), pill = $('#pill')
   const panels = $$('.panel'), col3 = $('#col3'), col4 = $('#col4'), close = $('#close'), foot = $('#foot'), typed = $('#typed')
   const col3i = $$('[data-i]', col3), col4i = $$('[data-i]', col4)
@@ -329,7 +329,7 @@ export function startStage(root, store) {
     /* hero copy leaves */
     const hOut = reduce ? Number(scrollProgress >= .051) : sm(seg(scrollProgress, .018, .069))
     const heroO = 1 - hOut
-    hint.style.opacity = heroO * (1 - seg(p, 0, .05)); hello.style.opacity = heroO; hello.style.filter = 'blur(' + (hOut * 14) + 'px)'
+    hello.style.opacity = heroO; hello.style.filter = 'blur(' + (hOut * 14) + 'px)'
     s1.style.opacity = heroO; s1.style.filter = 'blur(' + (hOut * 10) + 'px)'; s1.style.visibility = heroO > .01 ? 'visible' : 'hidden'
     const ct = sm(seg(p, .235, .272)) * (1 - sm(seg(p, .425, .45)))
     cardTitle.style.opacity = ct

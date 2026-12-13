@@ -32,18 +32,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #frame{position:absolute;inset:0;background:var(--dark);will-change:clip-path}
 #glow{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(60% 45% at 50% 108%,rgba(216,240,90,.42),rgba(216,240,90,0) 70%)}
-#hello{position:absolute;left:0;right:0;top:10vh;padding:0 3.2vw;pointer-events:none}
-#hello .intro{display:block;margin:0 0 14px 1vw;color:#9a9aa4;font:500 11px/1 "Space Grotesk",var(--font);letter-spacing:.28em;text-transform:uppercase}
-#hello .name{display:flex;align-items:flex-end;gap:.9vw;white-space:nowrap;font-family:"Space Grotesk","Arial Black",var(--font);font-weight:700}
-#hello .ltr{display:inline-block;font-size:17vw;line-height:.84;letter-spacing:.01em;color:transparent;
+#hello{position:absolute;left:0;right:0;top:60vh;transform:translateY(-50%);padding:0 3.2vw;pointer-events:none;text-align:center}
+#hello .intro{display:block;margin:0 0 6px;color:#9a9aa4;font:500 11px/1 "Space Grotesk",var(--font);letter-spacing:.28em;text-transform:uppercase}
+#hello .name{display:flex;justify-content:center;align-items:flex-end;gap:.4vw;white-space:nowrap;font-family:"Space Grotesk","Arial Black",var(--font);font-weight:700}
+#hello .ltr{display:inline-block;font-size:15vw;line-height:.9;opacity:.8;letter-spacing:-.01em;color:transparent;
   background:linear-gradient(100deg,#5d5d6c 0%,#c9b8ff 38%,#e6f33a 70%,#c9b8ff 100%);background-size:240% 100%;
   -webkit-background-clip:text;background-clip:text;animation:rise .9s cubic-bezier(.2,.9,.2,1) both,sheen 7s ease-in-out infinite}
-#hello .dotmark{width:2.1vw;height:2.1vw;border-radius:50%;background:var(--accent);margin:0 0 1.6vw .4vw;box-shadow:0 0 3vw rgba(230,243,58,.55);animation:rise .9s .75s both,blip 2.4s 1.6s ease-in-out infinite}
 @keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(10px)}}
 @keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-@keyframes blip{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.55}}
-@media(max-width:800px){#hello{padding:0 4vw;top:13vh}#hello .intro{font-size:9px;margin-bottom:10px;letter-spacing:.22em}#hello .ltr{font-size:27vw}#hello .dotmark{width:4.6vw;height:4.6vw;margin-bottom:3.6vw}}
-@media(prefers-reduced-motion:reduce){#hello .ltr,#hello .dotmark{animation:none}}
+@media(max-width:800px){#hello{padding:0 4vw;top:58.5vh}#hello .intro{font-size:9px;margin-bottom:10px;letter-spacing:.22em}#hello .ltr{font-size:27vw}}
+@media(prefers-reduced-motion:reduce){#hello .ltr{animation:none}}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.1);
@@ -57,10 +55,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #s1 h1{font-size:clamp(20px,2.1vw,28px);line-height:1.12;font-weight:500;letter-spacing:-.02em}
 #s1 h1 span{color:var(--muted)}
 
-#hint{position:absolute;right:3.2vw;bottom:5.5vh;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
-#hint::after{content:"";width:1px;height:28px;background:linear-gradient(var(--muted),transparent);animation:hint 1.8s ease-in-out infinite}
-@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:800px){#hint{display:none}}
 /* card title (inside the shrunken card) */
 #cardTitle{position:absolute;left:0;right:0;top:25vh;text-align:center;opacity:0}
 #cardTitle .chip{margin-bottom:10px}
